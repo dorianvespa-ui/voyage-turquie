@@ -103,6 +103,7 @@ const echantillon = (mode) => {
 
 export function rendre() {
   const s = selection();
+  const incertains = s.liste.filter((l) => l.position === 'a_verifier');
   const modes = Object.keys(MODES).filter((m) => s.traces.some((t) => t.mode === m));
   return html`<div class="page page-carte ${vue.liste && 'en-liste'}">
     <h1 class="sr">Carte</h1>
@@ -117,7 +118,7 @@ export function rendre() {
     <div id="carte-liste">${listeLieux(s)}</div>
     <section class="carte legende"><p>Tracés schématiques : ils ne suivent pas les rues ni les rails.</p>
       <ul>${modes.map((m) => html`<li>${echantillon(m)}${MODES[m]}</li>`)}</ul>
-      ${M.donnees().config.coordonnees.statut === 'a_verifier' && html`<p>${badge('a_verifier', 'positions à vérifier')} Les points sont approximatifs. Le bouton « Itinéraire » cherche le lieu par son nom.</p>`}</section>
+      ${incertains.length > 0 && html`<p>${badge('a_verifier', 'position à vérifier')} ${incertains.map((l) => l.nom).join(', ')}. Le bouton « Itinéraire » cherche le lieu par son nom.</p>`}</section>
   </div>`;
 }
 
@@ -131,7 +132,7 @@ export async function monter() {
   const zone = document.getElementById('carte');
   if (!zone || carte) return;
   tuilesVues = tuilesRatees = 0;
-  carte = L.map(zone, { zoomControl: false, center: [41.03, 28.97], zoom: 12 });
+  carte = L.map(zone, { zoomControl: false, zoomSnap: 0.5, center: [41.03, 28.97], zoom: 12 });
   L.control.zoom({ position: 'topright', zoomInTitle: 'Zoomer', zoomOutTitle: 'Dézoomer' }).addTo(carte);
   carte.attributionControl.setPrefix(false);
   // crossOrigin : permet au service worker de garder les tuiles vues sans gonfler le quota.
@@ -197,7 +198,7 @@ function dessiner(cadrer) {
     const aeroport = M.lieu('@aeroport').id;
     const pts = s.liste.filter((l) => vue.jour || l.id !== aeroport).filter((l) => l.id !== 'a_gayrettepe' || vue.jour).map((l) => [l.lat, l.lon]);
     carte.invalidateSize();
-    if (pts.length) carte.fitBounds(pts, { padding: [36, 36], maxZoom: 16 });
+    if (pts.length) carte.fitBounds(pts, { padding: [28, 28], maxZoom: 16 });
   }
 }
 
@@ -257,6 +258,7 @@ function ouvrirLieu(id) {
     const v = (selection().visites.get(id) ?? []);
     return html`
       ${l.adresse && html`<p>${l.adresse}</p>`}
+      ${l.position === 'a_verifier' && html`<p>${badge('a_verifier', 'position à vérifier')}</p>`}
       ${v.length === 0 && html`<p>${l.arret ? 'Point de passage de vos trajets.' : 'Point de correspondance : aucune étape ici.'}</p>`}
       ${v.map(({ jour, numero, e, t }) => html`<section class="visite ${classeJour(jour)}">
         <p class="sur-titre"><span class="puce ${classeJour(jour)}">${numero}</span> ${dateLongue(jour)}, ${e.libelleHeure ?? heure(e.heure)}</p>
