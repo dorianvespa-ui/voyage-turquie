@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Istanbul 2026</title>
+<meta name="description" content="Programme, carte, transports et budget de notre voyage à Istanbul.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f3f7fa">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Istanbul">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icone-180.png">
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="js/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  // Thème choisi, avant le premier affichage.
+  try {
+    const t = JSON.parse(localStorage.getItem('istanbul-2026')).etat.theme;
+    if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t;
+  } catch {}
+</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<p id="test" hidden>Date simulée. Retirez « ?date= » de l'adresse pour revenir à aujourd'hui.</p>
+<main id="vue" tabindex="-1"><noscript>Cette app a besoin de JavaScript.</noscript></main>
+<div id="message" role="status" aria-live="polite" hidden></div>
+<nav id="nav" aria-label="Écrans"></nav>
+<dialog id="feuille" aria-labelledby="feuille-titre"></dialog>
+</body>
+</html>

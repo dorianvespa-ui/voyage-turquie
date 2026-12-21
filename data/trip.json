@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "config": {
+    "titre": "Istanbul 2026",
+    "voyageurs": 2,
+    "debut": "2026-12-29",
+    "fin": "2027-01-03",
+    "decalageUtcHeures": 3,
+    "aeroport": { "lieu": "ist", "statut": "a_verifier", "note": "Istanbul Airport (IST) est supposé : à confirmer sur le billet d'avion." },
+    "hotel": { "lieu": "hotel" },
+    "taux": { "tryParEur": 55, "releve": "2026-12-21" },
+    "budget": { "reperesEur": [500, 600] },
+    "coordonnees": { "statut": "a_verifier", "note": "Positions approximatives, pas encore contrôlées avec Nominatim." }
+  },
+
+  "categories": [
+    { "id": "aeroport", "nom": "Taxis aéroport" },
+    { "id": "transport", "nom": "Transports en ville" },
+    { "id": "entrees", "nom": "Entrées et croisière" },
+    { "id": "repas", "nom": "Repas et cafés" },
+    { "id": "autre", "nom": "Autres" }
+  ],
+
+  "typesLieux": [
+    { "id": "monument", "nom": "Monuments" },
+    { "id": "mosquee", "nom": "Mosquées" },
+    { "id": "marche", "nom": "Marchés" },
+    { "id": "quartier", "nom": "Quartiers" },
+    { "id": "cafe", "nom": "Cafés" },
+    { "id": "transport", "nom": "Transports" },
+    { "id": "hotel", "nom": "Hôtel" }
+  ],
+
+  "lieux": [
+    { "id": "ist", "nom": "Istanbul Airport", "type": "transport", "lat": 41.260, "lon": 28.742, "maps": "Istanbul Airport (IST), Arnavutköy" },
+    { "id": "hotel", "nom": "Lazzoni Hotel", "type": "hotel", "lat": 41.049, "lon": 28.944, "maps": "Lazzoni Hotel, Sütlüce Mah. İmrahor Cad. No:14, 34445 Beyoğlu, Istanbul", "adresse": "Sütlüce Mah. İmrahor Cad. No:14, Beyoğlu, 34445 Istanbul" },
+    { "id": "sutluce", "nom": "Embarcadère Sütlüce", "type": "transport", "lat": 41.048, "lon": 28.942, "maps": "Sütlüce İskelesi, Istanbul" },
+    { "id": "karakoy", "nom": "Embarcadère Karaköy", "type": "transport", "lat": 41.022, "lon": 28.976, "maps": "Karaköy İskelesi, Istanbul" },
+    { "id": "ayasofya", "nom": "Sainte-Sophie", "type": "mosquee", "lat": 41.0086, "lon": 28.9802, "maps": "Ayasofya, Sultanahmet, Istanbul" },
+    { "id": "bleue", "nom": "Mosquée bleue", "type": "mosquee", "lat": 41.0054, "lon": 28.9768, "maps": "Sultanahmet Camii, Istanbul" },
+    { "id": "bazar", "nom": "Grand Bazar", "type": "marche", "lat": 41.0107, "lon": 28.9681, "maps": "Kapalıçarşı, Istanbul" },
+    { "id": "suleymaniye", "nom": "Mosquée Süleymaniye", "type": "mosquee", "lat": 41.0162, "lon": 28.9640, "maps": "Süleymaniye Camii, Istanbul" },
+    { "id": "balat", "nom": "Balat", "type": "quartier", "lat": 41.029, "lon": 28.949, "maps": "Balat, Fatih, Istanbul" },
+    { "id": "eminonu", "nom": "Eminönü, embarcadère du Bosphore", "type": "transport", "lat": 41.018, "lon": 28.974, "maps": "Eminönü İskelesi, Istanbul" },
+    { "id": "galata", "nom": "Tour de Galata et quartier", "type": "monument", "lat": 41.0256, "lon": 28.9742, "maps": "Galata Kulesi, Istanbul" },
+    { "id": "sishane", "nom": "Métro Şişhane (M2)", "type": "transport", "lat": 41.028, "lon": 28.973, "maps": "Şişhane metro istasyonu, Istanbul" },
+    { "id": "eyup", "nom": "Mosquée Eyüp Sultan", "type": "mosquee", "lat": 41.048, "lon": 28.934, "maps": "Eyüp Sultan Camii, Istanbul" },
+    { "id": "loti", "nom": "Café Pierre Loti", "type": "cafe", "lat": 41.0535, "lon": 28.934, "maps": "Pierre Loti Tepesi, Eyüpsultan, Istanbul" },
+    { "id": "istiklal", "nom": "Avenue İstiklal", "type": "quartier", "lat": 41.034, "lon": 28.979, "maps": "İstiklal Caddesi, Beyoğlu, Istanbul" },
+    { "id": "topkapi", "nom": "Palais de Topkapı", "type": "monument", "lat": 41.0115, "lon": 28.9834, "maps": "Topkapı Sarayı, Istanbul" },
+    { "id": "epices", "nom": "Bazar aux épices", "type": "marche", "lat": 41.0165, "lon": 28.9705, "maps": "Mısır Çarşısı, Istanbul" },
+    { "id": "kadikoy", "nom": "Embarcadère Kadıköy", "type": "transport", "lat": 40.9925, "lon": 29.023, "maps": "Kadıköy İskelesi, Istanbul" },
+
+    { "id": "a_kongre", "nom": "Arrêt Haliç Kongre Merkezi", "type": "transport", "arret": true, "lat": 41.0478, "lon": 28.9455, "maps": "Haliç Kongre Merkezi durağı, Istanbul" },
+    { "id": "a_halicioglu", "nom": "Metrobüs Halıcıoğlu", "type": "transport", "arret": true, "lat": 41.0478, "lon": 28.9480, "maps": "Halıcıoğlu metrobüs durağı, Istanbul" },
+    { "id": "a_mecidiyekoy", "nom": "Şişli-Mecidiyeköy (M2, metrobüs)", "type": "transport", "arret": true, "lat": 41.0675, "lon": 28.9920, "maps": "Şişli-Mecidiyeköy metro istasyonu, Istanbul" },
+    { "id": "a_sultanahmet", "nom": "Tram T1 Sultanahmet", "type": "transport", "arret": true, "lat": 41.0059, "lon": 28.9757, "maps": "Sultanahmet tramvay durağı, Istanbul" },
+    { "id": "a_gulhane", "nom": "Tram T1 Gülhane", "type": "transport", "arret": true, "lat": 41.0112, "lon": 28.9790, "maps": "Gülhane tramvay durağı, Istanbul" },
+    { "id": "a_taksim", "nom": "Taksim (M2, bus)", "type": "transport", "arret": true, "lat": 41.0370, "lon": 28.9850, "maps": "Taksim Meydanı, Istanbul" },
+    { "id": "a_gayrettepe", "nom": "Gayrettepe (M11, M2)", "type": "transport", "arret": true, "lat": 41.0690, "lon": 29.0110, "maps": "Gayrettepe metro istasyonu, Istanbul" },
+    { "id": "a_eyup", "nom": "Embarcadère Eyüpsultan", "type": "transport", "arret": true, "lat": 41.0470, "lon": 28.9380, "maps": "Eyüpsultan İskelesi, Istanbul" },
+    { "id": "a_sirkeci", "nom": "Sirkeci (Marmaray)", "type": "transport", "arret": true, "lat": 41.0150, "lon": 28.9770, "maps": "Sirkeci Marmaray istasyonu, Istanbul" },
+    { "id": "a_ayrilik", "nom": "Ayrılık Çeşmesi (Marmaray, M4)", "type": "transport", "arret": true, "lat": 41.0000, "lon": 29.0300, "maps": "Ayrılık Çeşmesi istasyonu, Istanbul" },
+    { "id": "a_sogutlucesme", "nom": "Metrobüs Söğütlüçeşme", "type": "transport", "arret": true, "lat": 40.9920, "lon": 29.0370, "maps": "Söğütlüçeşme metrobüs durağı, Istanbul" }
+  ],
+
+  "tarifs": [
+    { "id": "istanbulkart", "nom": "Istanbulkart anonyme (la carte)", "montant": 165, "devise": "TRY", "par": "groupe", "statut": "verifie", "note": "Non remboursable. Une seule carte suffit pour deux : passez-la une fois par personne." },
+    { "id": "reseau", "nom": "Tram, métro (dont M2), bus, funiculaire", "montant": 46.20, "devise": "TRY", "par": "personne", "statut": "verifie" },
+    { "id": "telepherique", "nom": "Téléphérique Eyüp–Pierre Loti, par sens", "montant": 46.20, "devise": "TRY", "par": "personne", "statut": "a_verifier" },
+    { "id": "metrobus", "nom": "Metrobüs, selon le nombre d'arrêts", "montant": 46, "min": 33.08, "max": 68.59, "devise": "TRY", "par": "personne", "statut": "estime", "note": "Compter 46 ₺ de Mecidiyeköy à Halıcıoğlu." },
+    { "id": "bateau_corne", "nom": "Bateau de la Corne d'Or", "montant": 76.90, "devise": "TRY", "par": "personne", "statut": "verifie" },
+    { "id": "bateau_kadikoy_sutluce", "nom": "Bateau direct Kadıköy–Sütlüce", "montant": 76.90, "devise": "TRY", "par": "personne", "statut": "a_verifier" },
+    { "id": "ferry_kadikoy", "nom": "Ferry Eminönü/Karaköy–Kadıköy", "montant": 65.21, "devise": "TRY", "par": "personne", "statut": "verifie" },
+    { "id": "m11_m2", "nom": "Métro M11 + M2, IST–Taksim", "montant": 94, "devise": "TRY", "par": "personne", "statut": "verifie", "note": "Montant approximatif." },
+    { "id": "havaist", "nom": "Bus Havaist IST–Taksim", "montant": 470, "devise": "TRY", "par": "personne", "statut": "verifie", "note": "Montant approximatif." },
+    { "id": "marmaray", "nom": "Marmaray Sirkeci–Ayrılık Çeşmesi", "montant": null, "devise": "TRY", "par": "personne", "statut": "a_verifier", "note": "Tarif selon la distance : les sources consultées se contredisent." },
+    { "id": "sans_contact", "nom": "Trajet payé par carte bancaire sans contact", "montant": 65, "devise": "TRY", "par": "personne", "statut": "verifie", "note": "Plus cher que l'Istanbulkart." }
+  ],
+
+  "taxi": {
+    "majorationHaute": 1.3,
+    "embouteillagesTryParHeure": 598.90,
+    "statut": "estime",
+    "vehicules": [
+      { "id": "jaune", "nom": "Taxi jaune ou Uber", "base": 71.94, "parKm": 47.92, "minimum": 230 },
+      { "id": "turquoise", "nom": "Taxi turquoise", "base": 82.73, "parKm": 55.10, "minimum": 265 },
+      { "id": "noir", "nom": "Taxi noir", "base": 122.30, "parKm": 81.46, "minimum": 400 }
+    ],
+    "notes": [
+      "À Istanbul, Uber envoie des taxis officiels au compteur : même base de prix, plus d'éventuels frais d'application. BiTaksi fonctionne de la même façon.",
+      "Embouteillages (598,90 ₺ par heure), péages et frais d'application en plus.",
+      "Uber ne donne pas de prix en direct ici : ouvrez l'app pour connaître le prix du moment."
+    ],
+    "lienUber": "https://m.uber.com/ul/?action=setPickup&pickup=my_location"
+  },
+
+  "lignes": [
+    { "nom": "Bateau, embarcadère Sütlüce", "mode": "bateau", "texte": "Vers Karaköy de 07h25 à 19h50. Les dimanches et jours fériés, donc le 01/01 : vers 10h25 à 20h50." },
+    { "nom": "Bus, arrêt Haliç Kongre Merkezi", "mode": "bus", "texte": "50E vers Eminönü, 50N vers Şişhane et Taksim.", "statut": "a_verifier", "texteStatut": "Horaires à vérifier" },
+    { "nom": "Metrobüs, station Halıcıoğlu", "mode": "metrobus", "texte": "Circule 24 h/24." }
+  ],
+
+  "liaisons": [
+    {
+      "id": "aeroport-hotel", "a": "@aeroport", "b": "hotel", "nomA": "Aéroport IST", "nomB": "Hôtel", "categorie": "aeroport",
+      "modes": [
+        { "id": "taxi", "nom": "Taxi ou Uber", "segments": [
+          { "mode": "taxi", "de": "@aeroport", "vers": "hotel", "duree": 60, "prix": { "montant": 2750, "devise": "TRY", "par": "groupe", "statut": "estime" }, "note": "Péages compris." } ] },
+        { "id": "metro", "nom": "M11 + M2 + bus 50N", "segments": [
+          { "mode": "metro", "ligne": "M11 puis M2", "de": "@aeroport", "vers": "a_taksim", "via": ["a_gayrettepe"], "duree": 70, "tarif": "m11_m2" },
+          { "mode": "bus", "ligne": "50N", "de": "a_taksim", "vers": "a_kongre", "duree": 30, "tarif": "reseau" },
+          { "mode": "marche", "de": "a_kongre", "vers": "hotel", "duree": 5 } ] },
+        { "id": "havaist", "nom": "Havaist + bus 50N", "segments": [
+          { "mode": "bus", "ligne": "Havaist", "de": "@aeroport", "vers": "a_taksim", "duree": 75, "tarif": "havaist" },
+          { "mode": "bus", "ligne": "50N", "de": "a_taksim", "vers": "a_kongre", "duree": 30, "tarif": "reseau" },
+          { "mode": "marche", "de": "a_kongre", "vers": "hotel", "duree": 5 } ] }
+      ]
+    },
+    {
+      "id": "hotel-sultanahmet", "a": "hotel", "b": "ayasofya", "nomA": "Hôtel", "nomB": "Sultanahmet", "categorie": "transport",
+      "modes": [
+        { "id": "bateau", "nom": "Bateau + tram T1", "segments": [
+          { "mode": "marche", "de": "hotel", "vers": "sutluce", "duree": 5 },
+          { "mode": "bateau", "ligne": "Corne d'Or", "de": "sutluce", "vers": "karakoy", "duree": 35, "tarif": "bateau_corne" },
+          { "mode": "tram", "ligne": "T1", "de": "karakoy", "vers": "a_sultanahmet", "duree": 15, "tarif": "reseau" },
+          { "mode": "marche", "de": "a_sultanahmet", "vers": "ayasofya", "duree": 5 } ] },
+        { "id": "bus", "nom": "Bus 50E + tram T1", "segments": [
+          { "mode": "marche", "de": "hotel", "vers": "a_kongre", "duree": 5 },
+          { "mode": "bus", "ligne": "50E", "de": "a_kongre", "vers": "eminonu", "duree": 30, "tarif": "reseau" },
+          { "mode": "tram", "ligne": "T1", "de": "eminonu", "vers": "a_sultanahmet", "duree": 10, "tarif": "reseau" },
+          { "mode": "marche", "de": "a_sultanahmet", "vers": "ayasofya", "duree": 5 } ] },
+        { "id": "taxi", "nom": "Taxi ou Uber", "segments": [
+          { "mode": "taxi", "de": "hotel", "vers": "ayasofya", "duree": 30, "km": 8 } ] }
+      ]
+    },
+    {
+      "id": "ayasofya-bleue", "a": "ayasofya", "b": "bleue", "nomA": "Sainte-Sophie", "nomB": "Mosquée bleue", "categorie": "transport",
+      "modes": [ { "id": "marche", "nom": "À pied", "segments": [ { "mode": "marche", "de": "ayasofya", "vers": "bleue", "duree": 5 } ] } ]
+    },
+    {
+      "id": "bleue-bazar", "a": "bleue", "b": "bazar", "nomA": "Sultanahmet", "nomB": "Grand Bazar", "categorie": "transport",
+      "modes": [ { "id": "marche", "nom": "À pied", "segments": [ { "mode": "marche", "de": "bleue", "vers": "bazar", "duree": 15 } ] } ]
+    },
+    {
+      "id": "bazar-suleymaniye", "a": "bazar", "b": "suleymaniye", "nomA": "Grand Bazar", "nomB": "Süleymaniye", "categorie": "transport",
+      "modes": [ { "id": "marche", "nom": "À pied", "segments": [ { "mode": "marche", "de": "bazar", "vers": "suleymaniye", "duree": 12 } ] } ]
+    },
+    {
+      "id": "suleymaniye-eminonu", "a": "suleymaniye", "b": "eminonu", "nomA": "Süleymaniye", "nomB": "Eminönü", "categorie": "transport",
+      "modes": [ { "id": "marche", "nom": "À pied", "segments": [ { "mode": "marche", "de": "suleymaniye", "vers": "eminonu", "duree": 15 } ] } ]
+    },
+    {
+      "id": "hotel-eminonu", "a": "hotel", "b": "eminonu", "nomA": "Hôtel", "nomB": "Eminönü", "categorie": "transport",
+      "modes": [
+        { "id": "bus", "nom": "Bus 50E", "segments": [
+          { "mode": "marche", "de": "hotel", "vers": "a_kongre", "duree": 5 },
+          { "mode": "bus", "ligne": "50E", "de": "a_kongre", "vers": "eminonu", "duree": 30, "tarif": "reseau" } ] },
+        { "id": "bateau", "nom": "Bateau par Karaköy", "note": "Heure du dernier bateau au départ de Karaköy à vérifier.", "segments": [
+          { "mode": "marche", "de": "hotel", "vers": "sutluce", "duree": 5 },
+          { "mode": "bateau", "ligne": "Corne d'Or", "de": "sutluce", "vers": "karakoy", "duree": 35, "tarif": "bateau_corne" },
+          { "mode": "marche", "de": "karakoy", "vers": "eminonu", "duree": 10 } ] },
+        { "id": "taxi", "nom": "Taxi ou Uber", "segments": [
+          { "mode": "taxi", "de": "hotel", "vers": "eminonu", "duree": 25, "km": 6.5 } ] }
+      ]
+    },
+    {
+      "id": "hotel-balat", "a": "hotel", "b": "balat", "nomA": "Hôtel", "nomB": "Balat", "categorie": "transport",
+      "modes": [
+        { "id": "bateau", "nom": "Bateau", "segments": [
+          { "mode": "marche", "de": "hotel", "vers": "sutluce", "duree": 5 },
+          { "mode": "bateau", "ligne": "Corne d'Or", "de": "sutluce", "vers": "balat", "duree": 15, "tarif": "bateau_corne" } ] },
+        { "id": "taxi", "nom": "Taxi ou Uber", "segments": [
+          { "mode": "taxi", "de": "hotel", "vers": "balat", "duree": 15, "km": 3.5 } ] }
+      ]
+    },
+    {
+      "id": "balat-eminonu", "a": "balat", "b": "eminonu", "nomA": "Balat", "nomB": "Eminönü", "categorie": "transport",
+      "modes": [
+        { "id": "tram", "nom": "Tram T5", "segments": [
+          { "mode": "tram", "ligne": "T5", "de": "balat", "vers": "eminonu", "duree": 15, "tarif": "reseau" } ] },
+        { "id": "marche", "nom": "À pied le long de l'eau", "segments": [
+          { "mode": "marche", "de": "balat", "vers": "eminonu", "duree": 40 } ] },
+        { "id": "taxi", "nom": "Taxi ou Uber", "segments": [
+          { "mode": "taxi", "de": "balat", "vers": "eminonu", "duree": 15, "km": 3.6 } ] }
+      ]
+    },
+    {
+      "id": "hotel-karakoy", "a": "hotel", "b": "galata", "nomA": "Hôtel", "nomB": "Karaköy et Galata", "categorie": "transport",
+      "modes": [
+        { "id": "taxi", "nom": "Taxi ou Uber", "segments": [
+          { "mode": "taxi", "de": "hotel", "vers": "galata", "duree": 25, "km": 6, "prix": { "montant": 360, "devise": "TRY", "par": "groupe", "statut": "estime" } } ] },
+        { "id": "bateau", "nom": "Bateau + marche", "note": "Dernier bateau vers 19h50 depuis Sütlüce.", "segments": [
+          { "mode": "marche", "de": "hotel", "vers": "sutluce", "duree": 5 },
+          { "mode": "bateau", "ligne": "Corne d'Or", "de": "sutluce", "vers": "karakoy", "duree": 35, "tarif": "bateau_corne" },
+          { "mode": "marche", "de": "karakoy", "vers": "galata", "duree": 10 } ] },
+        { "id": "bus", "nom": "Bus 50N + marche", "segments": [
+          { "mode": "marche", "de": "hotel", "vers": "a_kongre", "duree": 5 },
+          { "mode": "bus", "ligne": "50N", "de": "a_kongre", "vers": "sishane", "duree": 25, "tarif": "reseau" },
+          { "mode": "marche", "de": "sishane", "vers": "galata", "duree": 5 } ] }
+      ]
+    },
+    {
+      "id": "galata-hotel-nuit", "a": "galata", "b": "hotel", "nomA": "Galata", "nomB": "Hôtel, nuit du 31", "categorie": "transport",
+      "modes": [
+        { "id": "metro", "nom": "M2 + metrobüs + marche", "note": "M2 toute la nuit l'an dernier : à confirmer cette année.", "segments": [
+          { "mode": "marche", "de": "galata", "vers": "sishane", "duree": 5 },
+          { "mode": "metro", "ligne": "M2", "de": "sishane", "vers": "a_mecidiyekoy", "duree": 15, "tarif": "reseau" },
+          { "mode": "metrobus", "ligne": "Metrobüs", "de": "a_mecidiyekoy", "vers": "a_halicioglu", "duree": 15, "tarif": "metrobus" },
+          { "mode": "marche", "de": "a_halicioglu", "vers": "hotel", "duree": 10 } ] },
+        { "id": "taxi", "nom": "Taxi ou Uber", "note": "Rues fermées et forte demande possibles cette nuit-là : prix et attente incertains.", "segments": [
+          { "mode": "taxi", "de": "galata", "vers": "hotel", "duree": 30, "km": 6 } ] },
+        { "id": "bus", "nom": "Bus 50N", "note": "Circulation de nuit à vérifier.", "segments": [
+          { "mode": "marche", "de": "galata", "vers": "sishane", "duree": 5 },
+          { "mode": "bus", "ligne": "50N", "de": "sishane", "vers": "a_kongre", "duree": 25, "tarif": "reseau" },
+          { "mode": "marche", "de": "a_kongre", "vers": "hotel", "duree": 5 } ] }
+      ]
+    },
+    {
+      "id": "hotel-eyup", "a": "hotel", "b": "eyup", "nomA": "Hôtel", "nomB": "Eyüpsultan", "categorie": "transport",
+      "modes": [
+        { "id": "bateau", "nom": "Bateau", "segments": [
+          { "mode": "marche", "de": "hotel", "vers": "sutluce", "duree": 5 },
+          { "mode": "bateau", "ligne": "Corne d'Or", "de": "sutluce", "vers": "a_eyup", "duree": 10, "tarif": "bateau_corne" },
+          { "mode": "marche", "de": "a_eyup", "vers": "eyup", "duree": 7 } ] },
+        { "id": "taxi", "nom": "Taxi ou Uber", "segments": [
+          { "mode": "taxi", "de": "hotel", "vers": "eyup", "duree": 15, "km": 3 } ] }
+      ]
+    },
+    {
+      "id": "eyup-loti", "a": "eyup", "b": "loti", "nomA": "Eyüp", "nomB": "Pierre Loti", "categorie": "transport",
+      "modes": [
+        { "id": "telepherique", "nom": "Téléphérique", "segments": [
+          { "mode": "telepherique", "de": "eyup", "vers": "loti", "duree": 10, "tarif": "telepherique" } ] },
+        { "id": "marche", "nom": "À pied par le cimetière", "segments": [
+          { "mode": "marche", "de": "eyup", "vers": "loti", "duree": 20 } ] }
+      ]
+    },
+    {
+      "id": "eyup-istiklal", "a": "eyup", "b": "istiklal", "nomA": "Eyüpsultan", "nomB": "İstiklal", "categorie": "transport",
+      "modes": [
+        { "id": "bateau", "nom": "Bateau + funiculaire Tünel", "segments": [
+          { "mode": "bateau", "ligne": "Corne d'Or", "de": "a_eyup", "vers": "karakoy", "duree": 45, "tarif": "bateau_corne" },
+          { "mode": "funiculaire", "ligne": "Tünel", "de": "karakoy", "vers": "sishane", "duree": 5, "tarif": "reseau" },
+          { "mode": "marche", "de": "sishane", "vers": "istiklal", "duree": 10 } ] },
+        { "id": "tram", "nom": "Trams T5 et T1 + Tünel", "segments": [
+          { "mode": "tram", "ligne": "T5", "de": "a_eyup", "vers": "eminonu", "duree": 25, "tarif": "reseau" },
+          { "mode": "tram", "ligne": "T1", "de": "eminonu", "vers": "karakoy", "duree": 5, "tarif": "reseau" },
+          { "mode": "funiculaire", "ligne": "Tünel", "de": "karakoy", "vers": "sishane", "duree": 5, "tarif": "reseau" },
+          { "mode": "marche", "de": "sishane", "vers": "istiklal", "duree": 10 } ] },
+        { "id": "taxi", "nom": "Taxi ou Uber", "segments": [
+          { "mode": "taxi", "de": "eyup", "vers": "istiklal", "duree": 25, "km": 6 } ] }
+      ]
+    },
+    {
+      "id": "taksim-hotel", "a": "istiklal", "b": "hotel", "nomA": "Taksim", "nomB": "Hôtel", "categorie": "transport",
+      "modes": [
+        { "id": "bus", "nom": "Bus 50N", "segments": [
+          { "mode": "marche", "de": "istiklal", "vers": "a_taksim", "duree": 8 },
+          { "mode": "bus", "ligne": "50N", "de": "a_taksim", "vers": "a_kongre", "duree": 30, "tarif": "reseau" },
+          { "mode": "marche", "de": "a_kongre", "vers": "hotel", "duree": 5 } ] },
+        { "id": "metro", "nom": "M2 + metrobüs + marche", "segments": [
+          { "mode": "marche", "de": "istiklal", "vers": "a_taksim", "duree": 8 },
+          { "mode": "metro", "ligne": "M2", "de": "a_taksim", "vers": "a_mecidiyekoy", "duree": 10, "tarif": "reseau" },
+          { "mode": "metrobus", "ligne": "Metrobüs", "de": "a_mecidiyekoy", "vers": "a_halicioglu", "duree": 15, "tarif": "metrobus" },
+          { "mode": "marche", "de": "a_halicioglu", "vers": "hotel", "duree": 10 } ] },
+        { "id": "taxi", "nom": "Taxi ou Uber", "segments": [
+          { "mode": "taxi", "de": "istiklal", "vers": "hotel", "duree": 20, "km": 5 } ] }
+      ]
+    },
+    {
+      "id": "hotel-topkapi", "a": "hotel", "b": "topkapi", "nomA": "Hôtel", "nomB": "Topkapı", "categorie": "transport",
+      "modes": [
+        { "id": "bus", "nom": "Bus 50E + tram T1", "segments": [
+          { "mode": "marche", "de": "hotel", "vers": "a_kongre", "duree": 5 },
+          { "mode": "bus", "ligne": "50E", "de": "a_kongre", "vers": "eminonu", "duree": 20, "tarif": "reseau" },
+          { "mode": "tram", "ligne": "T1", "de": "eminonu", "vers": "a_gulhane", "duree": 5, "tarif": "reseau" },
+          { "mode": "marche", "de": "a_gulhane", "vers": "topkapi", "duree": 10 } ] },
+        { "id": "bateau", "nom": "Bateau + tram T1", "segments": [
+          { "mode": "marche", "de": "hotel", "vers": "sutluce", "duree": 5 },
+          { "mode": "bateau", "ligne": "Corne d'Or", "de": "sutluce", "vers": "karakoy", "duree": 35, "tarif": "bateau_corne" },
+          { "mode": "tram", "ligne": "T1", "de": "karakoy", "vers": "a_gulhane", "duree": 10, "tarif": "reseau" },
+          { "mode": "marche", "de": "a_gulhane", "vers": "topkapi", "duree": 10 } ] },
+        { "id": "taxi", "nom": "Taxi ou Uber", "segments": [
+          { "mode": "taxi", "de": "hotel", "vers": "topkapi", "duree": 30, "km": 8 } ] }
+      ]
+    },
+    {
+      "id": "topkapi-epices", "a": "topkapi", "b": "epices", "nomA": "Topkapı", "nomB": "Bazar aux épices", "categorie": "transport",
+      "modes": [
+        { "id": "marche", "nom": "À pied", "segments": [
+          { "mode": "marche", "de": "topkapi", "vers": "epices", "duree": 20 } ] },
+        { "id": "tram", "nom": "Tram T1", "segments": [
+          { "mode": "marche", "de": "topkapi", "vers": "a_gulhane", "duree": 10 },
+          { "mode": "tram", "ligne": "T1", "de": "a_gulhane", "vers": "eminonu", "duree": 5, "tarif": "reseau" },
+          { "mode": "marche", "de": "eminonu", "vers": "epices", "duree": 5 } ] }
+      ]
+    },
+    {
+      "id": "eminonu-kadikoy", "a": "epices", "b": "kadikoy", "nomA": "Eminönü", "nomB": "Kadıköy", "categorie": "transport",
+      "modes": [
+        { "id": "ferry", "nom": "Ferry", "segments": [
+          { "mode": "marche", "de": "epices", "vers": "eminonu", "duree": 5 },
+          { "mode": "bateau", "ligne": "Ferry", "de": "eminonu", "vers": "kadikoy", "duree": 25, "tarif": "ferry_kadikoy" } ] },
+        { "id": "marmaray", "nom": "Marmaray + métro M4", "note": "Prix du Marmaray inconnu : il n'est pas compté dans le total.", "segments": [
+          { "mode": "marche", "de": "epices", "vers": "a_sirkeci", "duree": 10 },
+          { "mode": "metro", "ligne": "Marmaray", "de": "a_sirkeci", "vers": "a_ayrilik", "duree": 10, "tarif": "marmaray" },
+          { "mode": "metro", "ligne": "M4", "de": "a_ayrilik", "vers": "kadikoy", "duree": 5, "tarif": "reseau" } ] }
+      ]
+    },
+    {
+      "id": "kadikoy-hotel", "a": "kadikoy", "b": "hotel", "nomA": "Kadıköy", "nomB": "Hôtel", "categorie": "transport",
+      "modes": [
+        { "id": "bateau", "nom": "Bateau direct", "note": "Durée, horaire et prix à vérifier.", "segments": [
+          { "mode": "bateau", "ligne": "Kadıköy–Sütlüce", "de": "kadikoy", "vers": "sutluce", "duree": 60, "tarif": "bateau_kadikoy_sutluce" },
+          { "mode": "marche", "de": "sutluce", "vers": "hotel", "duree": 5 } ] },
+        { "id": "ferry", "nom": "Ferry + bus 50E", "segments": [
+          { "mode": "bateau", "ligne": "Ferry", "de": "kadikoy", "vers": "eminonu", "duree": 25, "tarif": "ferry_kadikoy" },
+          { "mode": "bus", "ligne": "50E", "de": "eminonu", "vers": "a_kongre", "duree": 30, "tarif": "reseau" },
+          { "mode": "marche", "de": "a_kongre", "vers": "hotel", "duree": 5 } ] },
+        { "id": "metrobus", "nom": "Metrobüs direct + marche", "note": "Circule 24 h/24 : le secours si le bateau est raté. Compté au tarif le plus haut.", "segments": [
+          { "mode": "marche", "de": "kadikoy", "vers": "a_sogutlucesme", "duree": 20 },
+          { "mode": "metrobus", "ligne": "Metrobüs", "de": "a_sogutlucesme", "vers": "a_halicioglu", "duree": 35, "prix": { "montant": 68.59, "devise": "TRY", "par": "personne", "statut": "estime" } },
+          { "mode": "marche", "de": "a_halicioglu", "vers": "hotel", "duree": 10 } ] }
+      ]
+    }
+  ],
+
+  "tracesBateau": {
+    "note": "Points de passage pour que les tracés schématiques des bateaux restent sur l'eau, du fond de la Corne d'Or vers Kadıköy.",
+    "points": [[41.0462, 28.9405], [41.0425, 28.9440], [41.0365, 28.9475], [41.0305, 28.9535], [41.0262, 28.9615], [41.0225, 28.9685], [41.0197, 28.9755], [41.0185, 28.9850], [41.0100, 28.9960], [40.9990, 29.0100]]
+  },
+
+  "jours": [
+    {
+      "date": "2026-12-29", "titre": "Arrivée", "couleur": { "clair": "#4e2a56", "sombre": "#c9a0d3" },
+      "etapes": [
+        { "id": "j29-atterrissage", "titre": "Atterrissage", "type": "vol", "heure": "16:05", "fixe": true, "duree": 70, "lieu": "@aeroport", "note": "Passeport, bagages, puis achat de l'Istanbulkart." },
+        { "id": "j29-hotel", "titre": "Arrivée à l'hôtel", "type": "repos", "heure": "18:15", "duree": 60, "lieu": "hotel", "note": "Hôtel et petits-déjeuners déjà payés.", "trajet": { "liaison": "aeroport-hotel", "depart": "17:15", "mode": "taxi" } },
+        { "id": "j29-diner", "titre": "Dîner près de l'hôtel", "type": "repas", "heure": "19:30", "duree": 75, "lieu": "hotel", "prix": { "montant": 20, "devise": "EUR", "par": "groupe", "statut": "estime" }, "categorie": "repas" }
+      ]
+    },
+    {
+      "date": "2026-12-30", "titre": "Sultanahmet", "couleur": { "clair": "#204690", "sombre": "#4c87f8" },
+      "etapes": [
+        { "id": "j30-ayasofya", "titre": "Sainte-Sophie, galerie", "type": "visite", "heure": "10:45", "duree": 60, "lieu": "ayasofya", "prix": { "montant": 25, "devise": "EUR", "par": "personne", "statut": "estime" }, "categorie": "entrees", "note": "Prix donné par plusieurs guides, sauf un à 29,95 €. Foulard, épaules et genoux couverts.", "trajet": { "liaison": "hotel-sultanahmet", "depart": "09:35", "mode": "bateau" } },
+        { "id": "j30-bleue", "titre": "Mosquée bleue", "type": "visite", "heure": "12:00", "duree": 45, "lieu": "bleue", "prix": { "montant": 0, "devise": "TRY", "par": "personne", "statut": "verifie" }, "categorie": "entrees", "note": "Fermée aux visites pendant les prières.", "trajet": { "liaison": "ayasofya-bleue", "mode": "marche" } },
+        { "id": "j30-dejeuner", "titre": "Déjeuner à Sultanahmet", "type": "repas", "heure": "13:00", "duree": 75, "lieu": "bleue", "prix": { "montant": 16, "devise": "EUR", "par": "groupe", "statut": "estime" }, "categorie": "repas" },
+        { "id": "j30-bazar", "titre": "Grand Bazar", "type": "balade", "heure": "14:30", "duree": 90, "lieu": "bazar", "prix": { "montant": 0, "devise": "TRY", "par": "personne", "statut": "verifie" }, "categorie": "entrees", "note": "Fermé le dimanche et le 01/01 : c'est le bon jour.", "trajet": { "liaison": "bleue-bazar", "mode": "marche" } },
+        { "id": "j30-suleymaniye", "titre": "Mosquée Süleymaniye", "type": "visite", "heure": "16:15", "duree": 60, "lieu": "suleymaniye", "prix": { "montant": 0, "devise": "TRY", "par": "personne", "statut": "verifie" }, "categorie": "entrees", "note": "Belle vue sur la Corne d'Or depuis la terrasse.", "trajet": { "liaison": "bazar-suleymaniye", "mode": "marche" } },
+        { "id": "j30-diner", "titre": "Dîner à Eminönü", "type": "repas", "heure": "18:00", "duree": 90, "lieu": "eminonu", "prix": { "montant": 30, "devise": "EUR", "par": "groupe", "statut": "estime" }, "categorie": "repas", "trajet": { "liaison": "suleymaniye-eminonu", "mode": "marche" } },
+        { "id": "j30-retour", "titre": "Retour à l'hôtel", "type": "repos", "heure": "20:15", "duree": null, "lieu": "hotel", "trajet": { "liaison": "hotel-eminonu", "sens": "retour", "depart": "19:35", "mode": "bus", "horaireStatut": "a_verifier" } }
+      ]
+    },
+    {
+      "date": "2026-12-31", "titre": "Balat, Bosphore, réveillon", "couleur": { "clair": "#c83b32", "sombre": "#e5564a" },
+      "etapes": [
+        { "id": "j31-balat", "titre": "Balat, ruelles et cafés", "type": "balade", "heure": "09:40", "duree": 165, "lieu": "balat", "trajet": { "liaison": "hotel-balat", "depart": "09:20", "mode": "bateau" } },
+        { "id": "j31-dejeuner", "titre": "Déjeuner à Balat", "type": "repas", "heure": "12:30", "duree": 75, "lieu": "balat", "prix": { "montant": 16, "devise": "EUR", "par": "groupe", "statut": "estime" }, "categorie": "repas" },
+        { "id": "j31-croisiere", "titre": "Croisière Şehir Hatları « Short Tour »", "type": "visite", "heure": "14:40", "fixe": true, "duree": 120, "lieu": "eminonu", "prix": { "montant": 340, "devise": "TRY", "par": "personne", "statut": "a_verifier" }, "horaireStatut": "a_verifier", "categorie": "entrees", "note": "Tarif étranger. Un seul départ par jour. Certaines sources indiquent 14h30 : arriver en avance et vérifier sur sehirhatlari.istanbul.", "trajet": { "liaison": "balat-eminonu", "depart": "14:00", "mode": "tram" } },
+        { "id": "j31-repos", "titre": "Retour à l'hôtel, repos", "type": "repos", "heure": "17:35", "duree": 110, "lieu": "hotel", "trajet": { "liaison": "hotel-eminonu", "sens": "retour", "depart": "17:00", "mode": "bus", "horaireStatut": "a_verifier" } },
+        { "id": "j31-diner", "titre": "Dîner du réveillon, Karaköy ou Galata", "type": "repas", "heure": "20:00", "duree": 180, "lieu": "galata", "prix": { "montant": 70, "devise": "EUR", "par": "groupe", "statut": "estime" }, "categorie": "repas", "note": "À réserver.", "trajet": { "liaison": "hotel-karakoy", "depart": "19:30", "mode": "taxi" } },
+        { "id": "j31-minuit", "titre": "Passage à la nouvelle année", "type": "evenement", "heure": "00:00", "nuit": true, "duree": 30, "lieu": "galata", "note": "Pas de feu d'artifice officiel de la ville." },
+        { "id": "j31-retour", "titre": "Retour à l'hôtel", "type": "repos", "heure": "01:15", "nuit": true, "duree": null, "lieu": "hotel", "trajet": { "liaison": "galata-hotel-nuit", "depart": "00:30", "nuit": true, "mode": "metro", "horaireStatut": "a_verifier" } }
+      ]
+    },
+    {
+      "date": "2027-01-01", "titre": "Journée douce (férié)", "couleur": { "clair": "#017272", "sombre": "#349090" },
+      "etapes": [
+        { "id": "j01-matin", "titre": "Hôtel, piscine ou hammam", "type": "repos", "heure": "10:00", "libelleHeure": "Matinée", "duree": 150, "lieu": "hotel", "note": "Accès inclus dans la chambre ou non : à vérifier avec l'hôtel." },
+        { "id": "j01-dejeuner", "titre": "Déjeuner léger", "type": "repas", "heure": "13:00", "duree": 60, "lieu": "hotel", "prix": { "montant": 10, "devise": "EUR", "par": "groupe", "statut": "estime" }, "categorie": "repas" },
+        { "id": "j01-eyup", "titre": "Mosquée Eyüp Sultan", "type": "visite", "heure": "15:05", "duree": 35, "lieu": "eyup", "prix": { "montant": 0, "devise": "TRY", "par": "personne", "statut": "verifie" }, "categorie": "entrees", "note": "Après la prière du vendredi.", "trajet": { "liaison": "hotel-eyup", "depart": "14:45", "mode": "bateau" } },
+        { "id": "j01-loti", "titre": "Café Pierre Loti, fin de journée", "type": "balade", "heure": "15:55", "duree": 85, "lieu": "loti", "note": "Le soleil se couche vers 17h45 : le bateau de 17h45 oblige à redescendre avant. Pour voir le coucher d'en haut, prendre le bateau suivant.", "trajet": { "liaison": "eyup-loti", "depart": "15:45", "mode": "telepherique" } },
+        { "id": "j01-descente", "titre": "Descente vers l'embarcadère", "type": "balade", "heure": "17:35", "duree": 10, "lieu": "eyup", "trajet": { "liaison": "eyup-loti", "sens": "retour", "depart": "17:25", "mode": "telepherique" } },
+        { "id": "j01-istiklal", "titre": "Balade sur İstiklal", "type": "balade", "heure": "18:45", "duree": 45, "lieu": "istiklal", "trajet": { "liaison": "eyup-istiklal", "depart": "17:45", "mode": "bateau", "horaireStatut": "a_verifier" } },
+        { "id": "j01-diner", "titre": "Dîner à Beyoğlu", "type": "repas", "heure": "19:30", "duree": 90, "lieu": "istiklal", "prix": { "montant": 30, "devise": "EUR", "par": "groupe", "statut": "estime" }, "categorie": "repas" },
+        { "id": "j01-retour", "titre": "Retour à l'hôtel", "type": "repos", "heure": "21:50", "duree": null, "lieu": "hotel", "trajet": { "liaison": "taksim-hotel", "depart": "21:05", "mode": "bus", "horaireStatut": "a_verifier" } }
+      ]
+    },
+    {
+      "date": "2027-01-02", "titre": "Topkapı et rive asiatique", "couleur": { "clair": "#4a710a", "sombre": "#88c28a" },
+      "etapes": [
+        { "id": "j02-topkapi", "titre": "Palais de Topkapı et harem", "type": "visite", "heure": "09:00", "duree": 180, "lieu": "topkapi", "prix": { "montant": 2750, "devise": "TRY", "par": "personne", "statut": "estime" }, "categorie": "entrees", "note": "Compter 2 à 3 h. Prix concordant dans plusieurs guides, à confirmer sur le site officiel.", "trajet": { "liaison": "hotel-topkapi", "depart": "08:20", "mode": "bus", "horaireStatut": "a_verifier" } },
+        { "id": "j02-dejeuner", "titre": "Déjeuner près du bazar", "type": "repas", "heure": "12:30", "duree": 60, "lieu": "epices", "prix": { "montant": 16, "devise": "EUR", "par": "groupe", "statut": "estime" }, "categorie": "repas", "trajet": { "liaison": "topkapi-epices", "mode": "marche" } },
+        { "id": "j02-epices", "titre": "Bazar aux épices", "type": "balade", "heure": "13:30", "duree": 45, "lieu": "epices" },
+        { "id": "j02-kadikoy", "titre": "Balade à Kadıköy", "type": "balade", "heure": "15:00", "duree": 150, "lieu": "kadikoy", "trajet": { "liaison": "eminonu-kadikoy", "depart": "14:30", "mode": "ferry" } },
+        { "id": "j02-diner", "titre": "Dîner tôt à Kadıköy", "type": "repas", "heure": "17:30", "duree": 80, "lieu": "kadikoy", "prix": { "montant": 30, "devise": "EUR", "par": "groupe", "statut": "estime" }, "categorie": "repas" },
+        { "id": "j02-retour", "titre": "Retour à l'hôtel", "type": "repos", "heure": "20:15", "duree": null, "lieu": "hotel", "alerte": "Dernier bateau direct à 19h10. À ne pas manquer.", "note": "Réserver le taxi de 04h45 avant de dormir.", "trajet": { "liaison": "kadikoy-hotel", "depart": "19:10", "mode": "bateau", "horaireStatut": "a_verifier" } }
+      ]
+    },
+    {
+      "date": "2027-01-03", "titre": "Départ", "couleur": { "clair": "#613700", "sombre": "#f59926" },
+      "etapes": [
+        { "id": "j03-aeroport", "titre": "Arrivée à l'aéroport", "type": "vol", "heure": "05:45", "duree": 120, "lieu": "@aeroport", "note": "Taxi à réserver la veille.", "trajet": { "liaison": "aeroport-hotel", "sens": "retour", "depart": "04:45", "mode": "taxi", "notesModes": { "metro": "Circulation à 04h45 à vérifier.", "havaist": "Circulation à 04h45 à vérifier." } } },
+        { "id": "j03-decollage", "titre": "Décollage", "type": "vol", "heure": "08:30", "fixe": true, "duree": null, "lieu": "@aeroport" }
+      ]
+    }
+  ],
+
+  "postes": [
+    { "id": "carte", "nom": "Istanbulkart (une carte pour deux)", "categorie": "transport", "tarif": "istanbulkart" },
+    { "id": "cafes", "nom": "Cafés, thés et pâtisseries, tout le séjour", "categorie": "repas", "prix": { "montant": 25, "devise": "EUR", "par": "groupe", "statut": "estime" } }
+  ],
+
+  "options": [
+    { "id": "citerne", "nom": "Citerne Basilique", "categorie": "entrees", "jour": "2026-12-30", "prix": { "montant": 3900, "devise": "TRY", "par": "groupe", "statut": "a_verifier" }, "note": "Nouvel exploitant depuis juin 2026." },
+    { "id": "tour-galata", "nom": "Montée à la tour de Galata", "categorie": "entrees", "jour": "2027-01-01", "prix": { "montant": 60, "devise": "EUR", "par": "groupe", "statut": "estime" } },
+    { "id": "hammam", "nom": "Hammam Çemberlitaş", "categorie": "autre", "jour": "2027-01-01", "prix": { "montant": 8100, "devise": "TRY", "par": "groupe", "statut": "a_verifier" } },
+    { "id": "croisiere-reveillon", "nom": "Croisière du réveillon", "categorie": "entrees", "jour": "2026-12-31", "remplace": ["j31-diner"], "prix": { "montant": 350, "devise": "EUR", "par": "groupe", "aPartirDe": true, "statut": "a_verifier" }, "note": "Remplace le dîner du 31. Lieu d'embarquement à vérifier." }
+  ],
+
+  "infos": {
+    "sections": [
+      { "id": "fermetures", "titre": "Jours de fermeture", "icone": "calendrier", "points": [
+        "Topkapı : fermé le mardi.",
+        "Grand Bazar : fermé le dimanche.",
+        "Vendredi 01/01 : Grand Bazar et Dolmabahçe fermés." ] },
+      { "id": "mosquees", "titre": "Tenue et visites des mosquées", "icone": "mosquee", "points": [
+        "Visites suspendues pendant les prières, surtout le vendredi midi.",
+        "Foulard pour les femmes.",
+        "Épaules et genoux couverts pour tous." ] },
+      { "id": "reveillon", "titre": "Retour du 31 décembre", "icone": "lune", "points": [
+        "Itinéraire prévu : M2 de Şişhane à Şişli-Mecidiyeköy, metrobüs jusqu'à Halıcıoğlu, puis marche.",
+        "L'an dernier, Taksim était fermé aux voitures dès 14h.",
+        "L'an dernier, le pont de Galata était fermé aux véhicules et le tram T1 interrompu entre Kabataş et Sultanahmet dès 22h.",
+        "L'an dernier, le métro M2 a circulé toute la nuit.",
+        "À confirmer pour cette année sur les deux sites ci-dessous." ],
+        "liens": [ { "nom": "metro.istanbul", "url": "https://www.metro.istanbul" }, { "nom": "iett.istanbul", "url": "https://iett.istanbul" } ] },
+      { "id": "transports", "titre": "Transports", "icone": "transport", "points": [
+        "Une seule Istanbulkart suffit pour deux : passez-la une fois par personne.",
+        "Pas de réduction de correspondance à prévoir avec une carte anonyme.",
+        "01/01 : la gratuité annoncée concerne les cartes nominatives. Compter le plein tarif." ] },
+      { "id": "meteo", "titre": "Météo habituelle", "icone": "meteo", "points": [ "5 à 11 °C, pluie possible." ] }
+    ],
+    "aVerifier": [
+      { "id": "v-aeroport", "texte": "L'aéroport d'arrivée et de départ est bien Istanbul Airport (IST)" },
+      { "id": "v-croisiere", "texte": "Croisière « Short Tour » du 31/12 : départ à 14h40 (ou 14h30) et tarif étranger de 340 ₺", "lien": "https://sehirhatlari.istanbul" },
+      { "id": "v-dernier-bateau", "texte": "Bateau direct Kadıköy → Sütlüce du samedi : départ à 19h10, durée et prix", "lien": "https://sehirhatlari.istanbul" },
+      { "id": "v-bateaux-0101", "texte": "Horaires des bateaux de la Corne d'Or le 01/01 (jour férié)", "lien": "https://sehirhatlari.istanbul" },
+      { "id": "v-reveillon", "texte": "Nuit du 31 : métro M2, tram T1, routes fermées", "lien": "https://www.metro.istanbul" },
+      { "id": "v-bus", "texte": "Horaires des bus 50E et 50N, surtout le soir et le samedi à 08h20", "lien": "https://iett.istanbul" },
+      { "id": "v-telepherique", "texte": "Prix du téléphérique Eyüp–Pierre Loti" },
+      { "id": "v-marmaray", "texte": "Prix du Marmaray Sirkeci–Ayrılık Çeşmesi" },
+      { "id": "v-hotel", "texte": "Piscine et hammam de l'hôtel : inclus ou payants" },
+      { "id": "v-citerne", "texte": "Citerne Basilique : prix chez le nouvel exploitant" },
+      { "id": "v-hammam", "texte": "Hammam Çemberlitaş : prix" },
+      { "id": "v-croisiere-reveillon", "texte": "Croisière du réveillon : prix exact et lieu d'embarquement" },
+      { "id": "v-positions", "texte": "Position des lieux et des arrêts sur la carte" }
+    ],
+    "aReserver": [
+      { "id": "r-diner", "texte": "Dîner du 31/12, Karaköy ou Galata", "quand": "Dès que possible", "saufOption": "croisiere-reveillon" },
+      { "id": "r-taxi", "texte": "Taxi de 04h45 vers l'aéroport", "quand": "Samedi 02/01, la veille" },
+      { "id": "r-croisiere-reveillon", "texte": "Croisière du réveillon", "quand": "Dès que possible", "option": "croisiere-reveillon" },
+      { "id": "r-hammam", "texte": "Hammam Çemberlitaş", "quand": "Avant le départ", "option": "hammam" }
+    ]
+  }
+}
