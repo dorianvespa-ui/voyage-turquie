@@ -101,7 +101,8 @@
       "modes": [
         {
           "id": "transfert",
-          "nom": "Transfert réservé",
+          "nom": "Chauffeur privé (à réserver)",
+          "note": "Prix fixé d'avance. À réserver sur Booking.com, rubrique taxis d'aéroport, ou auprès de l'hôtel.",
           "segments": [
             { "mode": "taxi", "de": "@aeroport", "vers": "hotel", "duree": 60, "prix": { "montant": 42.5, "devise": "EUR", "par": "groupe", "statut": "estime" }, "note": "30 à 55 € selon votre programme." }
           ]
@@ -659,7 +660,7 @@
         { "id": "e02-karakoy", "titre": "Karaköy, boutiques et café", "type": "balade", "heure": "15:15", "duree": 80, "lieu": "quartier_karakoy", "trajet": { "liaison": "pont-karakoy", "mode": "marche" } },
         { "id": "e02-galata", "titre": "Galata, ruelles et photos", "type": "balade", "heure": "16:50", "duree": 85, "lieu": "galata", "trajet": { "liaison": "karakoy-galata", "mode": "funiculaire" } },
         { "id": "e02-diner", "titre": "Dernier dîner", "type": "repas", "heure": "18:30", "duree": 105, "lieu": "galata", "prix": { "montant": 45, "devise": "EUR", "par": "groupe", "statut": "estime" }, "categorie": "repas", "note": "35 à 55 € pour les repas du jour." },
-        { "id": "e02-retour", "titre": "Retour à l'hôtel", "type": "repos", "heure": "20:55", "duree": null, "lieu": "hotel", "alerte": "Réveil avant 4h30 : confirmer le transfert avant de dormir.", "trajet": { "liaison": "hotel-galata", "sens": "retour", "mode": "bus" } }
+        { "id": "e02-retour", "titre": "Retour à l'hôtel", "type": "repos", "heure": "20:55", "duree": null, "lieu": "hotel", "alerte": "Réveil avant 4h30 : confirmer le chauffeur avant de dormir.", "trajet": { "liaison": "hotel-galata", "sens": "retour", "mode": "bus" } }
       ]
     },
     {
@@ -764,8 +765,8 @@
     ],
     "aReserver": [
       { "id": "r2-reveillon", "texte": "Dîner du réveillon, 31/12", "quand": "Dès que possible" },
-      { "id": "r2-transfert-aller", "texte": "Transfert de l'aéroport à l'hôtel, 29/12 à 17h15", "quand": "Avant le départ" },
-      { "id": "r2-transfert-retour", "texte": "Transfert de l'hôtel à l'aéroport, 03/01 à 04h45", "quand": "Avant le samedi 02/01" },
+      { "id": "r2-transfert-aller", "texte": "Chauffeur privé, de l'aéroport à l'hôtel, 29/12 à 17h15", "quand": "Avant le départ" },
+      { "id": "r2-transfert-retour", "texte": "Chauffeur privé, de l'hôtel à l'aéroport, 03/01 à 04h45", "quand": "Avant le samedi 02/01" },
       { "id": "r2-tour", "texte": "Tour de Galata", "quand": "Avant le samedi 02/01", "option": "tour-galata" }
     ]
   }
