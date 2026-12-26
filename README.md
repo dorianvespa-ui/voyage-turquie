@@ -26,7 +26,7 @@ Le dépôt et le site sont publics : les dates et l'adresse de l'hôtel sont lis
 
 ## Changer une donnée
 
-Tout est dans `data/trip.json`. L'app prend la nouvelle version dès la prochaine ouverture avec connexion.
+Le programme, les prix et les trajets sont dans `data/trip.json`, les horaires des lignes dans `data/horaires.json`. L'app prend la nouvelle version dès la prochaine ouverture avec connexion.
 
 | Pour changer | Où |
 |---|---|
@@ -35,6 +35,7 @@ Tout est dans `data/trip.json`. L'app prend la nouvelle version dès la prochain
 | Les modes d'un trajet | `liaisons › modes` |
 | Le taux de départ, les repères du budget | `config` |
 | Une option | `options` |
+| Les horaires d'une ligne | `horaires.json` : `lignes › tableaux` |
 
 Un prix s'écrit dans sa devise d'origine :
 
@@ -46,6 +47,16 @@ Un prix s'écrit dans sa devise d'origine :
 - `par` : `personne` ou `groupe`
 - `statut` : `verifie`, `estime` ou `a_verifier`
 - `montant` : `null` si le prix est inconnu ; il est alors signalé et non compté
+
+Dans `horaires.json`, chaque ligne a un ou plusieurs tableaux (un arrêt, une direction) :
+
+- `horaires` : les départs `semaine`, `samedi` et `dimanche`, séparés par des espaces. Avant 04:00, un départ appartient à la soirée de la veille.
+- `decalage` : minutes à ajouter quand les heures sont celles du terminus et non de l'arrêt.
+- `boucle` : période sans heure publiée, avec sa fréquence.
+- `lieux` et `dessert` : les `id` de lieux de `trip.json` qui relient le tableau aux trajets.
+- `jours` et `alertes`, en tête de fichier : type de jour et avertissement de chaque date du voyage.
+
+Un trajet pointe vers une ligne par `ligne` (`"M2"`, `"50E"`…). `attente` compte les minutes d'attente.
 
 **Si l'aéroport n'est pas IST** : ajouter le bon aéroport dans `lieux`, mettre son `id` dans `config.aeroport.lieu`, puis revoir les modes et les prix de la liaison `aeroport-hotel`.
 
@@ -59,9 +70,10 @@ Un prix s'écrit dans sa devise d'origine :
 |---|---|
 | `js/app.js` | Démarrage, navigation, actions |
 | `js/model.js` | Dates d'Istanbul, prix, trajets, budget |
+| `js/horaires.js` | Lecture des horaires, prochains passages |
 | `js/store.js` | Suivi dans `localStorage`, export, import |
 | `js/ui.js`, `js/icons.js` | Éléments d'interface |
-| `js/vues/` | Un fichier par écran, plus les formulaires (`feuilles.js`) |
+| `js/vues/` | Un fichier par écran, plus les formulaires (`feuilles.js`) et le cadre d'une ligne (`ligne.js`) |
 | `sw.js` | Mode hors connexion. Ajouter tout nouveau fichier à sa liste `FICHIERS` |
 
 Les tuiles de carte viennent d'OpenStreetMap et ne sont gardées qu'une fois vues (500 au plus).

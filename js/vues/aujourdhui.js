@@ -1,6 +1,6 @@
 import * as S from '../store.js';
 import * as M from '../model.js';
-import { html, ico, eur, heure, duree, dateLongue, prix, prixMode, segments, boutonItineraire, classeJour, badge } from '../ui.js';
+import { html, ico, boutonLigneEtape, eur, heure, duree, dateLongue, prix, prixMode, segments, boutonItineraire, classeJour, badge } from '../ui.js';
 
 export const titre = "Aujourd'hui";
 
@@ -41,10 +41,10 @@ function carteEtape(e, intitule) {
         <h3>${ico(t.choisi.principal, 22)}${t.choisi.nom}</h3>
         <p><b>Partir à ${heure(t.quitter)}</b>${depart && ` (${depart})`}${t.depart && t.depart !== t.quitter && html`, départ à ${heure(t.depart)}`} · ${duree(t.choisi.duree)} · ${prixMode(t.choisi)}</p>
         ${t.aVerifier && html`<p>${badge('a_verifier', 'horaire à vérifier')}</p>`}
-        ${segments(t.choisi)}
+        ${segments(t.choisi, t.quitterInstant)}
       </div>`}
       ${e.note && html`<p class="note">${e.note}</p>`}
-      <div class="rangee">${boutonItineraire(e, 'btn btn-plein')}
+      <div class="rangee">${boutonItineraire(e, 'btn btn-plein')}${boutonLigneEtape(e)}
         ${t && t.modes.length > 1 && html`<button class="btn" data-action="ouvrir-trajet" data-id="${e.id}">Autre transport</button>`}
         <button class="btn" data-action="fait" data-id="${e.id}">${ico('coche', 20)}Fait</button></div>
     </section>`;

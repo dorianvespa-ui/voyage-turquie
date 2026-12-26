@@ -61,7 +61,7 @@ export function rendre() {
     ${tableau('Par catégorie', b.parCategorie.filter((c) => c.prevu || c.depense))}
     ${tableau('Par jour', b.parJour.map((j) => ({ ...j, nom: j.date ? dateCourte(j.date) : j.titre })))}
 
-    <p class="doux">« Hors jour » : Istanbulkart, cafés du séjour et dépenses faites avant ou après le voyage.</p>
+    <p class="doux">« Hors jour » : Istanbulkart et dépenses faites avant ou après le voyage.</p>
 
     <h2 class="section">Dépenses notées</h2>
     ${depenses.length === 0 ? html`<p class="carte">Aucune dépense pour l'instant. Utilisez le formulaire ci-dessus.</p>` : html`

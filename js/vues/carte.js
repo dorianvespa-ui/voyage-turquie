@@ -265,7 +265,7 @@ function ouvrirLieu(id) {
         <h3>${e.titre}</h3>
         ${e.prix && html`<p>${prix(e.prix)}</p>`}
         ${t && html`<div class="trajet-bloc"><h4>${ico(t.choisi.principal, 22)}Pour venir : ${t.choisi.nom}</h4>
-          <p>Partir à ${heure(t.quitter)} · ${duree(t.choisi.duree)} · ${prixMode(t.choisi)} ${badge(t.choisi.statut)}</p>${segments(t.choisi)}
+          <p>Partir à ${heure(t.quitter)} · ${duree(t.choisi.duree)} · ${prixMode(t.choisi)} ${badge(t.choisi.statut)}</p>${segments(t.choisi, t.quitterInstant)}
           ${t.modes.length > 1 && html`<button class="btn" data-action="ouvrir-trajet" data-id="${e.id}">Autre transport</button>`}</div>`}
       </section>`)}
       <a class="btn btn-plein btn-large" href="${M.lienItineraire(l)}" target="_blank" rel="noopener">${ico('itineraire', 20)}Itinéraire</a>`;

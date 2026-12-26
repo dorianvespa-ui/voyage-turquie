@@ -1,14 +1,14 @@
 // Hors connexion : l'app est gardée en entier, les tuiles seulement si elles ont été vues.
-const APP = 'istanbul-app-v1';
+const APP = 'istanbul-app-v2';
 const TUILES = 'istanbul-tuiles-v1';
 const MAX_TUILES = 500;
-const DONNEES = 'data/trip.json';
+const DONNEES = ['data/trip.json', 'data/horaires.json'];
 
 const FICHIERS = [
-  './', 'css/app.css', 'css/frise.svg', DONNEES, 'manifest.webmanifest',
-  'js/app.js', 'js/store.js', 'js/model.js', 'js/ui.js', 'js/icons.js',
+  './', 'css/app.css', 'css/frise.svg', ...DONNEES, 'manifest.webmanifest',
+  'js/app.js', 'js/store.js', 'js/model.js', 'js/horaires.js', 'js/ui.js', 'js/icons.js',
   'js/vues/aujourdhui.js', 'js/vues/programme.js', 'js/vues/carte.js', 'js/vues/transports.js',
-  'js/vues/budget.js', 'js/vues/infos.js', 'js/vues/feuilles.js',
+  'js/vues/budget.js', 'js/vues/infos.js', 'js/vues/feuilles.js', 'js/vues/ligne.js',
   'js/vendor/leaflet/leaflet.js', 'js/vendor/leaflet/leaflet.css',
   'fonts/barlow-latin-400-normal.woff2', 'fonts/barlow-latin-ext-400-normal.woff2',
   'fonts/barlow-latin-600-normal.woff2', 'fonts/barlow-latin-ext-600-normal.woff2',
@@ -35,7 +35,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(request.url);
   if (url.hostname === 'tile.openstreetmap.org') return e.respondWith(tuile(e));
   if (url.origin !== location.origin || !url.href.startsWith(self.registration.scope)) return;
-  if (url.pathname.endsWith(DONNEES)) e.respondWith(donnees(request));
+  const fichierDonnees = DONNEES.find((f) => url.pathname.endsWith(f));
+  if (fichierDonnees) e.respondWith(donnees(request, fichierDonnees));
   else e.respondWith(fichier(e));
 });
 
@@ -45,11 +46,11 @@ async function rafraichir(cle, requete) {
   return r;
 }
 
-// Prix et programme : le réseau d'abord, pour voir une correction tout de suite.
+// Prix, programme et horaires : le réseau d'abord, pour voir une correction tout de suite.
 // Sans réponse en 2,5 s, la copie gardée prend le relais.
-async function donnees(request) {
+async function donnees(request, cle) {
   const garde = await caches.match(request, { cacheName: APP, ignoreSearch: true });
-  const reseau = rafraichir(DONNEES, request);
+  const reseau = rafraichir(cle, request);
   if (!garde) return reseau;
   const attente = new Promise((ok) => { setTimeout(() => ok(garde), 2500); });
   return Promise.race([reseau.then((r) => (r.ok ? r : garde)).catch(() => garde), attente]);

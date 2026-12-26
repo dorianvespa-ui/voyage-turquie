@@ -1,6 +1,6 @@
 import * as S from '../store.js';
 import * as M from '../model.js';
-import { html, brut, ico, eur, heure, duree, dateLongue, prix, prixMode, boutonItineraire, rangeeJours, classeJour, badge } from '../ui.js';
+import { html, brut, ico, pastille, boutonLigneEtape, eur, heure, duree, dateLongue, prix, prixMode, boutonItineraire, rangeeJours, classeJour, badge } from '../ui.js';
 
 export const titre = 'Programme';
 
@@ -14,12 +14,13 @@ function blocTrajet(e, t) {
   const seul = t.modes.length === 1;
   const corps = html`
     <span class="trajet-nom">${ico(t.choisi.principal, 22)}<b>${t.choisi.nom}</b></span>
+    ${t.choisi.lignes.length > 0 && html`<span class="pastilles">${t.choisi.lignes.map(pastille)}</span>`}
     <span>${t.depart ? `Départ ${heure(t.depart)}` : `Partir vers ${heure(t.quitter)}`} · ${duree(t.choisi.duree)} · ${prixMode(t.choisi)}</span>
     <span class="badges">${badge(t.choisi.statut)} ${t.aVerifier && badge('a_verifier', 'horaire à vérifier')}</span>`;
   return html`<li class="frise-trajet trace-${t.choisi.principal}">
     <span class="rail" aria-hidden="true"></span>
     ${seul ? html`<div class="trajet-btn">${corps}</div>`
-    : html`<button class="trajet-btn trajet-actif" data-action="ouvrir-trajet" data-id="${e.id}">${corps}<span class="lien">Comparer les transports</span></button>`}
+    : html`<button class="trajet-btn trajet-actif" data-action="ouvrir-trajet" data-id="${e.id}">${corps}<span class="lien">${t.choisi.lignes.length ? 'Horaires et autres transports' : 'Comparer les transports'}</span></button>`}
   </li>`;
 }
 
@@ -41,6 +42,7 @@ function blocEtape(e, numero, enCours) {
         <div class="rangee">
           <label class="btn btn-case"><input type="checkbox" data-change="fait" data-id="${e.id}" ${fait && brut('checked')}>Fait</label>
           ${boutonItineraire(e)}
+          ${boutonLigneEtape(e)}
           <button class="btn-ico" data-action="modifier-etape" data-id="${e.id}" aria-label="Modifier ou déplacer : ${e.titre}">${ico('modifier', 22)}</button>
         </div>
       </div>

@@ -1,6 +1,7 @@
 // Briques d'interface : gabarits échappés, formats français, feuille du bas, messages.
 import { icone } from './icons.js';
 import * as M from './model.js';
+import * as H from './horaires.js';
 
 // ---------- Gabarits ----------
 
@@ -85,9 +86,46 @@ export function prixMode(m) {
   return html`<b>${eur(m.eur)}</b> <span class="doux">(${lira(m.livres)})</span>`;
 }
 
-/** Détail d'un trajet, tronçon par tronçon. */
-export const segments = (m) => html`<ol class="segments">${m.segments.map((s) => html`
-  <li><span class="seg-ico">${ico(s.mode, 20)}</span><span>${s.ligne ? html`<b>${s.ligne}</b> ` : html`<b>${MODES[s.mode]}</b> `}→ ${M.lieu(s.vers).nom} · ${duree(s.duree)}${s.note && html` <span class="doux">${s.note}</span>`}</span></li>`)}</ol>`;
+// ---------- Lignes ----------
+
+/** Pastille de ligne, aux couleurs du réseau. */
+export const pastille = (id) => {
+  const c = H.ligne(id)?.couleur;
+  return html`<span class="pastille" ${c && html`style="background:${c};color:${H.encreSur(c)}"`}>${id}</span>`;
+};
+
+/** Bouton qui ouvre les horaires d'une ligne. Le contexte présélectionne arrêt, direction et heure. */
+export const boutonLigne = (id, { de, vers, instant } = {}) => (H.ligne(id)
+  ? html`<button class="btn btn-ligne" data-action="ouvrir-ligne" data-id="${id}" data-de="${de}" data-vers="${vers}" data-instant="${instant}">${pastille(id)}Horaires</button>`
+  : pastille(id));
+
+/** Ligne utile pendant une étape, comme le M2 pour İstiklal. */
+export const boutonLigneEtape = (e) => e.ligne && boutonLigne(e.ligne.id, { ...e.ligne, instant: M.debutEtape(e) });
+
+function prochains(s, instant) {
+  const l = H.ligne(s.ligne);
+  const t = l?.tableaux[H.rangTableau(l, s.de, s.vers)];
+  if (!t) return '';
+  const boucle = H.boucleA(t, instant);
+  if (boucle) return html`<span>Un bus toutes les ${boucle}</span>`;
+  const p = H.passages(t, instant);
+  if (H.tropLoin(p, instant)) return html`<span class="alerte">Aucun départ dans les 2 h${p.length > 0 && `. Prochain à ${heure(p[0].heure)}`}</span>`;
+  return html`<span>${t.decalage ? 'Passages vers' : 'Départs'} <b>${p.map((x) => heure(x.heure)).join(', ')}</b></span>`;
+}
+
+/** Détail d'un trajet, tronçon par tronçon, avec les prochains départs de chaque ligne. */
+export function segments(m, debut) {
+  let t = debut;
+  return html`<ol class="segments">${m.segments.map((s) => {
+    const arrivee = t;
+    t += (s.attente ?? 0) + s.duree;
+    return html`<li><span class="seg-ico">${ico(s.mode, 22)}</span><div class="seg-corps">
+      <span><b>${s.ligne ? MODES[s.mode] : s.mode === 'marche' ? 'À pied' : MODES[s.mode]}</b> → ${M.lieu(s.vers).nom}</span>
+      <span class="doux">${duree(s.duree)}${s.attente && `, plus ${duree(s.attente)} d'attente`}${s.note && `. ${s.note}`}</span>
+      ${s.ligne && prochains(s, arrivee)}
+      ${s.ligne && boutonLigne(s.ligne, { de: s.de, vers: s.vers, instant: Math.round(arrivee) })}</div></li>`;
+  })}</ol>`;
+}
 
 /** Lien Google Maps vers le lieu d'une étape. */
 export function boutonItineraire(e, classe = 'btn') {
@@ -112,7 +150,10 @@ export const comparaison = (e, t) => html`
       </span>
     </label>`)}
   </fieldset>
-  ${segments(t.choisi)}`;
+  <h3>${t.choisi.nom}, étape par étape</h3>
+  <p>Partir à ${heure(t.quitter)}, arrivée vers ${heure(t.arrivee)} · ${duree(t.choisi.duree)}</p>
+  ${t.sansBateau && html`<p class="alerte">${ico('alerte', 20)}<span>Aucun bateau à cette heure-là. Choisir un autre moyen.</span></p>`}
+  ${segments(t.choisi, t.quitterInstant)}`;
 
 export const classeJour = (date) => {
   const j = M.jour(date);
@@ -136,28 +177,44 @@ export const choix = (options, valeur) => options.map(([v, n]) => html`<option v
 
 const feuille = () => document.getElementById('feuille');
 let contenuFeuille = null;
+let dessous = []; // feuilles à retrouver en revenant en arrière
 
-/** contenu : fonction, rappelée quand l'état change (sauf fige: true, pour les formulaires). */
-export function ouvrirFeuille(titre, contenu, { fige = false } = {}) {
+/** contenu : fonction, rappelée quand l'état change (sauf fige: true, pour les formulaires).
+    empiler : garde la feuille déjà ouverte, que « Retour » fait réapparaître. */
+export function ouvrirFeuille(titre, contenu, { fige = false, empiler = false } = {}) {
+  if (empiler && feuille().open) dessous.push({ ...contenuFeuille, defilement: feuille().querySelector('.feuille-corps').scrollTop });
+  else dessous = [];
   contenuFeuille = { titre, contenu, fige };
   peindreFeuille();
   const d = feuille();
   if (!d.open) d.showModal();
   d.querySelector('.feuille-corps').scrollTop = 0;
+  if (dessous.length) d.querySelector('[data-action="fermer-feuille"]').focus();
 }
 
 function peindreFeuille() {
   const { titre, contenu } = contenuFeuille;
   feuille().innerHTML = html`
     <div class="feuille-tete"><h2 id="feuille-titre">${titre}</h2>
-      <button class="btn-ico" data-action="fermer-feuille" aria-label="Fermer">${ico('fermer')}</button></div>
+      ${dessous.length > 0
+    ? html`<button class="btn" data-action="fermer-feuille">Retour</button>`
+    : html`<button class="btn-ico" data-action="fermer-feuille" aria-label="Fermer">${ico('fermer')}</button>`}</div>
     <div class="feuille-corps">${contenu()}</div>`.s;
 }
 
 export function rafraichirFeuille() {
   if (feuille().open && !contenuFeuille.fige) garderFocus(feuille(), peindreFeuille);
 }
-export function fermerFeuille() { if (feuille().open) feuille().close(); }
+export function fermerFeuille() { dessous = []; if (feuille().open) feuille().close(); }
+
+/** Revient à la feuille du dessous, ou ferme s'il n'y en a pas. */
+export function reculerFeuille() {
+  if (!dessous.length) return fermerFeuille();
+  contenuFeuille = dessous.pop();
+  peindreFeuille();
+  feuille().querySelector('.feuille-corps').scrollTop = contenuFeuille.defilement;
+  feuille().querySelector('[data-action="fermer-feuille"]').focus({ preventScroll: true });
+}
 
 /** Repeint sans perdre l'élément actif au clavier ni les volets ouverts. */
 export function garderFocus(racine, peindre) {

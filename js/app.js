@@ -1,8 +1,10 @@
 // Démarrage, navigation et actions communes.
 import * as S from './store.js';
 import * as M from './model.js';
-import { html, ico, garderFocus, rafraichirFeuille, fermerFeuille, ouvrirFeuille, message, eur, lireNombre } from './ui.js';
+import * as H from './horaires.js';
+import { html, ico, garderFocus, rafraichirFeuille, fermerFeuille, reculerFeuille, ouvrirFeuille, message, eur, lireNombre } from './ui.js';
 import * as F from './vues/feuilles.js';
+import * as ligne from './vues/ligne.js';
 import * as aujourdhui from './vues/aujourdhui.js';
 import * as programme from './vues/programme.js';
 import * as carte from './vues/carte.js';
@@ -134,7 +136,8 @@ function finirImport(faire) {
 }
 
 const actions = {
-  'fermer-feuille': fermerFeuille,
+  'fermer-feuille': reculerFeuille,
+  'ouvrir-ligne': (id, el) => ligne.ouvrir(id, el.dataset),
   'voir-jour': (id) => { history.replaceState(null, '', `#programme/${id}`); garderFocus($('vue'), peindreVue); window.scrollTo(0, 0); },
   'aller-a': (id) => $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }),
   'ouvrir-trajet': (id) => F.ouvrirTrajet(id),
@@ -177,6 +180,7 @@ const changements = {
   reserve: (el) => S.modifier((s) => { s.reserves[el.dataset.id] = el.checked; }),
   verifie: (el) => S.modifier((s) => { s.verifies[el.dataset.id] = el.checked; }),
   theme: (el) => S.modifier((s) => { s.theme = el.value; }),
+  ...ligne.changements,
   importer,
   'carte-type': (el) => carte.actions['carte-type'](null, el),
 };
@@ -214,6 +218,8 @@ function brancher() {
     envois[ev.target.dataset.submit]?.(ev.target);
   });
   window.addEventListener('hashchange', naviguer);
+  // Touche Échap ou geste retour : une feuille à la fois.
+  $('feuille').addEventListener('cancel', (ev) => { ev.preventDefault(); reculerFeuille(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', actualiser);
   S.surChangement(actualiser);
 
@@ -237,6 +243,12 @@ async function demarrer() {
       <p class="doux">${e.message}</p></section></div>`.s;
     return;
   }
+  // Sans les horaires, le reste de l'app doit continuer à marcher.
+  try {
+    const r = await fetch('data/horaires.json');
+    if (!r.ok) throw new Error(`horaires.json : erreur ${r.status}`);
+    H.initialiser(await r.json());
+  } catch (e) { console.warn('Horaires indisponibles', e); }
   const date = new URLSearchParams(location.search).get('date');
   if (date && M.simulerDate(date)) $('test').hidden = false;
 

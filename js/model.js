@@ -1,11 +1,12 @@
 // Calculs : dates d'Istanbul, prix, trajets, budget. Aucun accès au DOM.
 import { lire } from './store.js';
+import * as H from './horaires.js';
 
 let trip;
 let lieux, tarifs, liaisons;
 
 /** Espaces insécables devant « : ; ? ! » et dans les guillemets, pour tous les textes du fichier. */
-function typographier(x) {
+export function typographier(x) {
   if (typeof x === 'string') return x.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
   if (Array.isArray(x)) return x.map(typographier);
   if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, typographier(v)]));
@@ -112,7 +113,8 @@ function detaillerMode(m, inverse, notes) {
     nom: m.nom,
     notes: [m.note, notes?.[m.id]].filter(Boolean),
     segments: segments.map((s, i) => ({ ...s, cout: couts[i] })),
-    duree: segments.reduce((t, s) => t + (s.duree ?? 0), 0),
+    lignes: [...new Set(segments.map((s) => s.ligne).filter(Boolean))],
+    duree: total(segments),
     eur: couts.reduce((t, c) => t + c.eur, 0),
     livres: couts.reduce((t, c) => t + (c.inconnu ? 0 : versTry(c.montant, c.devise)), 0),
     inconnu: couts.some((c) => c.inconnu),
@@ -123,22 +125,39 @@ function detaillerMode(m, inverse, notes) {
   };
 }
 
+const total = (segments) => segments.reduce((t, s) => t + (s.attente ?? 0) + (s.duree ?? 0), 0);
+
+/** Les bateaux sont rares : on part pour un vrai bateau, le dernier qui arrive à l'heure (10 min de marge). */
+function calerSurBateau(m, but) {
+  const i = m.segments.findIndex((s) => s.mode === 'bateau' && s.ligne);
+  if (i < 0 || !H.disponibles()) return null;
+  const s = m.segments[i];
+  const l = H.ligne(s.ligne);
+  const t = l?.tableaux[H.rangTableau(l, s.de, s.vers)];
+  if (!t) return null;
+  const limite = but - total(m.segments.slice(i)) + 10;
+  const bateau = H.passages(t, limite - 100, 20).filter((p) => p.instant <= limite).at(-1);
+  return bateau ? { quitter: bateau.instant - total(m.segments.slice(0, i)) } : { aucun: true };
+}
+
 /** Trajet d'arrivée d'une étape : modes possibles, mode conseillé, mode choisi. */
 export function trajet(e) {
   const t = e.trajet;
   const l = t && liaisons.get(t.liaison);
   if (!l) return null;
   const inverse = t.sens === 'retour';
-  const modes = l.modes.map((m) => detaillerMode(m, inverse, t.notesModes));
+  // Certains itinéraires n'existent que dans un sens : le 50E ne dessert pas le métro Haliç au retour.
+  const modes = l.modes.filter((m) => !m.sens || (m.sens === 'retour') === inverse).map((m) => detaillerMode(m, inverse, t.notesModes));
   const conseil = modes.find((m) => m.id === t.mode) ?? modes[0];
   const choisi = modes.find((m) => m.id === lire().modes[e.id]) ?? conseil;
   // L'heure de départ de trip.json vaut pour le mode conseillé. Pour un autre mode,
   // on la déduit de l'heure de l'étape et de la durée estimée.
   const prevu = Boolean(t.depart) && choisi === conseil;
   const marche = choisi.segments.length > 1 && choisi.segments[0].mode === 'marche' ? choisi.segments[0].duree : 0;
-  const quitterInstant = prevu
+  const cale = prevu ? null : calerSurBateau(choisi, debutEtape(e));
+  const quitterInstant = cale?.quitter ?? (prevu
     ? instant(e.jour, t.depart, t.nuit) - marche
-    : Math.floor((debutEtape(e) - choisi.duree) / 5) * 5;
+    : Math.floor((debutEtape(e) - choisi.duree) / 5) * 5);
   return {
     modes, conseil, choisi,
     categorie: l.categorie,
@@ -147,6 +166,8 @@ export function trajet(e) {
     depart: prevu ? t.depart : null,
     quitter: enHeure(quitterInstant),
     quitterInstant,
+    arrivee: enHeure(quitterInstant + choisi.duree),
+    sansBateau: Boolean(cale?.aucun),
     aVerifier: prevu && t.horaireStatut === 'a_verifier',
   };
 }
