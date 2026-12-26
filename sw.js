@@ -1,19 +1,16 @@
 // Hors connexion : l'app est gardée en entier, les tuiles seulement si elles ont été vues.
-const APP = 'istanbul-app-v2';
+const APP = 'istanbul-app-v3';
 const TUILES = 'istanbul-tuiles-v1';
 const MAX_TUILES = 500;
 const DONNEES = ['data/trip.json', 'data/horaires.json'];
 
 const FICHIERS = [
-  './', 'css/app.css', 'css/frise.svg', ...DONNEES, 'manifest.webmanifest',
+  './', 'css/app.css', 'css/decor.svg', ...DONNEES, 'manifest.webmanifest',
   'js/app.js', 'js/store.js', 'js/model.js', 'js/horaires.js', 'js/ui.js', 'js/icons.js',
   'js/vues/aujourdhui.js', 'js/vues/programme.js', 'js/vues/carte.js', 'js/vues/transports.js',
   'js/vues/budget.js', 'js/vues/infos.js', 'js/vues/feuilles.js', 'js/vues/ligne.js',
   'js/vendor/leaflet/leaflet.js', 'js/vendor/leaflet/leaflet.css',
-  'fonts/barlow-latin-400-normal.woff2', 'fonts/barlow-latin-ext-400-normal.woff2',
-  'fonts/barlow-latin-600-normal.woff2', 'fonts/barlow-latin-ext-600-normal.woff2',
-  'fonts/barlow-condensed-latin-600-normal.woff2', 'fonts/barlow-condensed-latin-ext-600-normal.woff2',
-  'fonts/barlow-condensed-latin-700-normal.woff2', 'fonts/barlow-condensed-latin-ext-700-normal.woff2',
+  'fonts/figtree-latin-wght-normal.woff2', 'fonts/figtree-latin-ext-wght-normal.woff2',
   'icons/icone.svg', 'icons/icone-180.png', 'icons/icone-192.png', 'icons/icone-512.png',
 ];
 

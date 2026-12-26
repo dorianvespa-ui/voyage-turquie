@@ -3,14 +3,14 @@ import * as M from '../model.js';
 import { html, ico, boutonLigneEtape, eur, heure, duree, dateLongue, prix, prixMode, segments, boutonItineraire, classeJour, badge } from '../ui.js';
 
 export const titre = "Aujourd'hui";
+export const court = 'Jour';
 
 const entete = (sur, grand, sous) => html`
-  <section class="hero">
+  <section class="hero"><div class="hero-verre">
     <p class="hero-sur">${sur}</p>
     <h1 class="hero-grand">${grand}</h1>
     ${sous && html`<p class="hero-sous">${sous}</p>`}
-    <div class="frise" aria-hidden="true"></div>
-  </section>`;
+  </div></section>`;
 
 function compteARebours(cible) {
   const m = Math.max(0, Math.ceil(cible - M.maintenant()));

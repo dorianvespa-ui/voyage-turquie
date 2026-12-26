@@ -3,6 +3,7 @@ import * as H from '../horaires.js';
 import { html, ico, pastille, boutonLigne, eur, lira, heure, duree, dateLongue, prixMode, comparaison, badge, champ, choix, lireNombre, classeJour } from '../ui.js';
 
 export const titre = 'Transports';
+export const court = 'Trajets';
 
 function carteTrajet(e) {
   const t = M.trajet(e);

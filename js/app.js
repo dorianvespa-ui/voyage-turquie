@@ -41,8 +41,18 @@ function naviguer() {
   document.querySelectorAll('#nav a').forEach((a) => {
     if (a.hash === `#${nom}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
+  appliquerTheme();
+  glisserGoutte();
   window.scrollTo(0, 0);
   if (change) $('vue').focus({ preventScroll: true });
+}
+
+/** La goutte de verre de la barre rejoint l'onglet choisi. */
+function glisserGoutte() {
+  const a = document.querySelector('#nav [aria-current]');
+  const g = document.querySelector('.goutte');
+  g.style.setProperty('--x', `${a.offsetLeft}px`);
+  g.style.setProperty('--l', `${a.offsetWidth}px`);
 }
 
 function actualiser() {
@@ -57,7 +67,7 @@ function appliquerTheme() {
   const t = S.lire().theme;
   if (t === 'auto') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = t;
-  const fond = getComputedStyle(document.documentElement).getPropertyValue('--fond').trim();
+  const fond = getComputedStyle(document.documentElement).getPropertyValue(active === 'aujourdhui' ? '--ciel' : '--fond').trim();
   document.querySelector('meta[name="theme-color"]').content = fond;
 }
 
@@ -218,6 +228,8 @@ function brancher() {
     envois[ev.target.dataset.submit]?.(ev.target);
   });
   window.addEventListener('hashchange', naviguer);
+  window.addEventListener('resize', glisserGoutte);
+  document.fonts?.ready.then(glisserGoutte);
   // Touche Échap ou geste retour : une feuille à la fois.
   $('feuille').addEventListener('cancel', (ev) => { ev.preventDefault(); reculerFeuille(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', actualiser);
@@ -252,7 +264,7 @@ async function demarrer() {
   const date = new URLSearchParams(location.search).get('date');
   if (date && M.simulerDate(date)) $('test').hidden = false;
 
-  $('nav').innerHTML = Object.entries(VUES).map(([id, v]) => html`<a href="#${id}">${ico(ICONES[id] ?? id)}<span>${v.titre}</span></a>`.s).join('');
+  $('nav').innerHTML = Object.entries(VUES).map(([id, v]) => html`<a href="#${id}">${ico(ICONES[id] ?? id)}<span>${v.court ?? v.titre}</span></a>`.s).join('') + '<span class="goutte" aria-hidden="true"></span>';
   poserCouleurs();
   appliquerTheme();
   brancher();

@@ -78,4 +78,4 @@ Un trajet pointe vers une ligne par `ligne` (`"M2"`, `"50E"`…). `attente` comp
 
 Les tuiles de carte viennent d'OpenStreetMap et ne sont gardées qu'une fois vues (500 au plus).
 
-Bibliothèques incluses : Leaflet 1.9.4 (BSD-2), icônes Lucide (ISC), polices Barlow (OFL).
+Bibliothèques incluses : Leaflet 1.9.4 (BSD-2), icônes Lucide (ISC), police Figtree (OFL).

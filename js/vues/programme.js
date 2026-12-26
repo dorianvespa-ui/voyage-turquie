@@ -3,6 +3,7 @@ import * as M from '../model.js';
 import { html, brut, ico, pastille, boutonLigneEtape, eur, heure, duree, dateLongue, prix, prixMode, boutonItineraire, rangeeJours, classeJour, badge } from '../ui.js';
 
 export const titre = 'Programme';
+export const court = 'Étapes';
 
 export function jourAffiche(param) {
   if (M.jour(param)) return param;
