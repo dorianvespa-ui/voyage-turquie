@@ -26,7 +26,7 @@ function blocTrajet(e, t) {
 }
 
 function blocEtape(e, numero, enCours) {
-  const fait = Boolean(S.lire().faits[e.id]);
+  const fait = M.estFait(e);
   const remplace = M.remplaceePar(e.id);
   const t = M.trajet(e);
   return html`

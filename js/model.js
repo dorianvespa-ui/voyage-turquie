@@ -208,13 +208,15 @@ export const supprimeesDorigine = () =>
 export const remplaceePar = (id) =>
   trip.options.find((o) => lire().options[o.id] && o.remplace?.includes(id)) ?? null;
 
+/** Coche du téléphone, sinon celle de trip.json (« fait »). */
+export const estFait = (e) => lire().faits[e.id] ?? Boolean(e.fait);
+
 /** Étape en cours et prochaine étape, d'après l'heure d'Istanbul. */
 export function reperes() {
   const t = maintenant();
-  const faits = lire().faits;
   const liste = etapes().filter((e) => !remplaceePar(e.id));
-  const enCours = liste.filter((e) => !faits[e.id] && debutEtape(e) <= t && t < finEtape(e)).at(-1) ?? null;
-  const prochaine = liste.find((e) => !faits[e.id] && debutEtape(e) > t) ?? null;
+  const enCours = liste.filter((e) => !estFait(e) && debutEtape(e) <= t && t < finEtape(e)).at(-1) ?? null;
+  const prochaine = liste.find((e) => !estFait(e) && debutEtape(e) > t) ?? null;
   return { enCours, prochaine };
 }
 
