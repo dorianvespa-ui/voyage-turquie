@@ -51,8 +51,9 @@ function carteEtape(e, intitule) {
 }
 
 function depensesDuJour(date) {
-  const j = M.budget().parJour.find((x) => x.date === date);
-  const liste = S.lire().depenses.filter((d) => d.date === date);
+  const b = M.budget();
+  const j = b.parJour.find((x) => x.date === date);
+  const liste = b.depenses.filter((d) => d.date === date);
   return html`
     <section class="carte">
       <h2>Dépenses du jour</h2>

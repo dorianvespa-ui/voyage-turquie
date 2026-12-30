@@ -1,5 +1,5 @@
 // Hors connexion : l'app est gardée en entier, les tuiles seulement si elles ont été vues.
-const APP = 'istanbul-app-v5';
+const APP = 'istanbul-app-v6';
 const TUILES = 'istanbul-tuiles-v1';
 const MAX_TUILES = 500;
 const DONNEES = ['data/trip.json', 'data/horaires.json'];

@@ -15,7 +15,7 @@ const vide = () => ({
   options: {},       // id -> booléen
   verifies: {},      // id -> booléen
   reserves: {},      // id -> booléen
-  depenses: [],      // { id, date, montant, devise, categorie, note }
+  depenses: [],      // { id, date, montant, devise, categorie, note, etape }
   depensesSupprimees: {}, // id -> true, pour qu'une fusion ne les fasse pas revenir
 });
 
@@ -155,6 +155,7 @@ function depensePropre(d) {
     devise: parmi(d.devise, ['TRY', 'EUR']) ?? 'TRY',
     categorie: texte(d.categorie, 30) ?? 'autre',
     note: texte(d.note, 200) ?? '',
+    etape: texte(d.etape, 60) || undefined,
   };
 }
 

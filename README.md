@@ -64,6 +64,10 @@ Un trajet pointe vers une ligne par `ligne` (`"M2"`, `"50E"`…). `attente` comp
 
 **Infos › Exporter** sur le premier, puis **Infos › Importer** sur le second. « Réunir » garde les dépenses des deux ; « Remplacer » efface le suivi du téléphone.
 
+## Budget
+
+**Prévu** additionne les prix du programme. **Dépensé** additionne les dépenses notées et les prix saisis dans les étapes cochées « Fait ». Une étape qui a déjà sa dépense notée n'est comptée qu'une fois.
+
 ## Organisation du code
 
 | Fichier | Rôle |

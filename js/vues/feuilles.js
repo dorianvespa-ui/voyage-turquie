@@ -130,16 +130,23 @@ export function enregistrerEtape(form) {
   const suivantes = avant && delta && f.has('suite')
     ? M.etapesDu(avant.jour).filter((e) => e.id !== id && !e.fixe && M.debutEtape(e) > M.debutEtape(avant)) : [];
   const annuler = S.pointDeRetour();
+  const cle = id ?? S.nouvelId('e');
+  const prixChange = JSON.stringify(n.prix) !== JSON.stringify(avant?.prix ?? null);
+  const c = M.cout(n.prix);
   S.modifier((s) => {
-    const cle = id ?? S.nouvelId('e');
     if (!id) n.ajout = true;
     if (choixTrajet !== 'garder') delete s.modes[cle];
     s.etapes[cle] = garderDifferences({ ...s.etapes[cle], ...n }, id && M.origine(id));
     if (!Object.keys(s.etapes[cle]).length) delete s.etapes[cle];
+    // La dépense déjà notée pour cette étape suit son prix et son nouveau titre.
+    const liees = avant ? M.depensesDe(avant, s.depenses) : [];
+    liees.forEach((d) => { d.etape = cle; });
+    if (prixChange && c.montant > 0 && liees.length === 1 && M.estFait(avant)) Object.assign(liees[0], { montant: c.montant, devise: c.devise });
     suivantes.forEach((e) => { s.etapes[e.id] = { ...s.etapes[e.id], ...M.decaler(e, delta) }; });
   });
   fermerFeuille();
-  message(id ? 'Étape enregistrée.' : 'Étape ajoutée.', { nom: 'Annuler', faire: annuler });
+  const ou = !prixChange || !c.eur ? '' : M.estFait(M.etape(cle)) ? ` ${eur(c.eur)} comptés dans Dépensé.` : ` ${eur(c.eur)} dans Prévu. Cochez « Fait » pour les compter dans Dépensé.`;
+  message(`${id ? 'Étape enregistrée.' : 'Étape ajoutée.'}${ou}`, { nom: 'Annuler', faire: annuler });
 }
 
 export function supprimerEtape(id) {
@@ -169,6 +176,7 @@ export function formulaireDepense(d = {}) {
         ${champ('Montant pour 2', html`<input name="montant" inputmode="decimal" data-saisie="conversion" value="${enTexte(d.montant)}" autocomplete="off" placeholder="0">`)}
         <div class="champ"><span>Devise</span>${choixDevise(d.devise ?? 'TRY')}</div>
       </div>
+      <input type="hidden" name="etape" value="${d.etape ?? ''}">
       <p class="doux conversion" aria-live="polite"></p>
       <div class="deux">
         ${champ('Catégorie', html`<select name="categorie">${choix(M.donnees().categories.map((c) => [c.id, c.nom]), d.categorie ?? 'repas')}</select>`)}
@@ -188,7 +196,7 @@ export function ouvrirDepense(d) {
 export function depenseDepuisEtape(id) {
   const e = M.etape(id);
   const c = M.cout(e.prix);
-  ouvrirDepense({ montant: c.montant ? Math.round(c.montant * 100) / 100 : undefined, devise: c.devise, categorie: e.categorie, date: e.jour, note: e.titre });
+  ouvrirDepense({ montant: c.montant ? Math.round(c.montant * 100) / 100 : undefined, devise: c.devise, categorie: e.categorie, date: e.jour, note: e.titre, etape: id });
 }
 
 export function afficherConversion(form) {
@@ -201,7 +209,7 @@ export function enregistrerDepense(form) {
   const f = new FormData(form);
   const montant = lireNombre(f.get('montant'));
   if (!montant) return erreur(form, 'Entrez un montant supérieur à zéro, par exemple 340 ou 12,50.');
-  const d = { id: S.nouvelId('d'), montant, devise: f.get('devise'), categorie: f.get('categorie'), date: f.get('date') || null, note: f.get('note').trim() };
+  const d = { id: S.nouvelId('d'), montant, devise: f.get('devise'), categorie: f.get('categorie'), date: f.get('date') || null, note: f.get('note').trim(), etape: f.get('etape') || undefined };
   const annuler = S.pointDeRetour();
   S.modifier((s) => { s.depenses.push(d); });
   fermerFeuille();

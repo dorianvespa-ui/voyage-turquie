@@ -88,7 +88,9 @@ function cocherFait(id, fait) {
   S.modifier((s) => { s.faits[id] = fait; });
   const e = M.etape(id);
   const c = M.cout(e?.prix);
-  if (fait && c.eur > 0 && !M.remplaceePar(id)) {
+  if (fait && M.estPayee(e)) {
+    message(`C'est fait. ${eur(c.eur)} comptés dans Dépensé.`, { nom: 'Annuler', faire: () => S.modifier((s) => { s.faits[id] = false; }) });
+  } else if (fait && c.eur > 0 && !M.remplaceePar(id) && !M.depensesDe(e).length) {
     message(`C'est fait. Prix prévu : ${eur(c.eur)}.`, { nom: 'Noter la dépense', faire: () => F.depenseDepuisEtape(id) });
   } else if (fait) {
     message("C'est fait.", { nom: 'Annuler', faire: () => S.modifier((s) => { s.faits[id] = false; }) });

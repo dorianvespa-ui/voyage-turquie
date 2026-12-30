@@ -236,6 +236,14 @@ export function decaler(e, delta) {
 
 // ---------- Budget ----------
 
+/** Dépenses notées pour une étape. Les plus anciennes n'ont pas son id, mais son titre et son jour. */
+export const depensesDe = (e, depenses = lire().depenses) =>
+  depenses.filter((d) => (d.etape ? d.etape === e.id : d.note === e.titre && d.date === e.jour));
+
+/** Prix saisi dans une étape faite : payé, sauf si une dépense est déjà notée pour elle. */
+export const estPayee = (e) =>
+  estFait(e) && lire().etapes[e.id]?.prix?.montant > 0 && !remplaceePar(e.id) && !depensesDe(e).length;
+
 export function budget() {
   const s = lire();
   const lignes = [];
@@ -250,7 +258,11 @@ export function budget() {
   for (const p of trip.postes) ajouter(p.nom, p.categorie, null, cout(prixPoste(p)));
   for (const o of trip.options) if (s.options[o.id]) ajouter(o.nom, o.categorie, o.jour, cout(o.prix));
 
-  const depenses = s.depenses.map((d) => ({ ...d, eur: versEur(d.montant, d.devise) }));
+  const payees = etapes().filter(estPayee).map((e) => {
+    const { montant, devise } = cout(e.prix);
+    return { deEtape: true, etape: e.id, date: e.jour, montant, devise, categorie: e.categorie ?? 'autre', note: e.titre };
+  });
+  const depenses = [...s.depenses, ...payees].map((d) => ({ ...d, eur: versEur(d.montant, d.devise) }));
   const somme = (l) => l.reduce((t, x) => t + x.eur, 0);
   const datesVoyage = new Set(trip.jours.map((j) => j.date));
   const croiser = (cle, valeur) => {

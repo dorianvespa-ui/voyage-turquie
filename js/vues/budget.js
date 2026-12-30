@@ -37,7 +37,7 @@ export function rendre() {
   const s = S.lire();
   const { options, categories, config } = M.donnees();
   const nomCategorie = (id) => categories.find((c) => c.id === id)?.nom ?? 'Autres';
-  const depenses = [...s.depenses].reverse();
+  const depenses = [...b.depenses].reverse();
   return html`<div class="page">
     <header class="jour-tete"><h1>Budget</h1><p>Pour ${config.voyageurs}, sur place</p></header>
     <section class="carte">
@@ -64,10 +64,11 @@ export function rendre() {
     <p class="doux">« Hors jour » : Istanbulkart et dépenses faites avant ou après le voyage.</p>
 
     <h2 class="section">Dépenses notées</h2>
-    ${depenses.length === 0 ? html`<p class="carte">Aucune dépense pour l'instant. Utilisez le formulaire ci-dessus.</p>` : html`
+    ${depenses.length === 0 ? html`<p class="carte">Aucune dépense pour l'instant. Utilisez le formulaire ci-dessus, ou mettez un prix dans une étape cochée « Fait ».</p>` : html`
     <ul class="carte liste-depenses">${depenses.map((d) => html`<li>
       <span><b>${argent(d.montant, d.devise)}</b>${d.devise === 'TRY' && html` <span class="doux">(${eur(M.versEur(d.montant, 'TRY'))})</span>`}<br>${d.note || nomCategorie(d.categorie)}<br><span class="doux">${d.date ? dateCourte(d.date) : 'Hors jour'}${d.note && ` · ${nomCategorie(d.categorie)}`}</span></span>
-      <button class="btn-ico" data-action="supprimer-depense" data-id="${d.id}" aria-label="Supprimer la dépense ${argent(d.montant, d.devise)}">${ico('supprimer', 22)}</button></li>`)}</ul>`}
+      ${d.deEtape ? html`<button class="btn-ico" data-action="modifier-etape" data-id="${d.etape}" aria-label="Modifier l'étape ${d.note}">${ico('modifier', 22)}</button>`
+      : html`<button class="btn-ico" data-action="supprimer-depense" data-id="${d.id}" aria-label="Supprimer la dépense ${argent(d.montant, d.devise)}">${ico('supprimer', 22)}</button>`}</li>`)}</ul>`}
 
     <h2 class="section">Taux de change</h2>
     <form class="carte formulaire" data-submit="taux" novalidate>
