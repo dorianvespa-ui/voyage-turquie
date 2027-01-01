@@ -45,6 +45,7 @@
     { "id": "epices", "nom": "Bazar aux épices", "type": "marche", "lat": 41.01648, "lon": 28.97054, "position": "verifie", "maps": "Mısır Çarşısı, Istanbul" },
     { "id": "pont", "nom": "Pont de Galata", "type": "monument", "lat": 41.02001, "lon": 28.97312, "position": "verifie", "maps": "Galata Köprüsü, Istanbul" },
     { "id": "quartier_karakoy", "nom": "Karaköy", "type": "quartier", "lat": 41.0225, "lon": 28.97437, "position": "verifie", "maps": "Karaköy, Beyoğlu, Istanbul" },
+    { "id": "simit", "nom": "Galata Simitçisi", "type": "cafe", "lat": 41.02493, "lon": 28.97918, "position": "verifie", "maps": "Galata Simitçisi, Mumhane Cad. No:47/A, Karaköy, Istanbul", "adresse": "Mumhane Cad. No:47/A, Karaköy" },
     { "id": "topkapi", "nom": "Palais de Topkapı", "type": "monument", "lat": 41.01134, "lon": 28.9832, "position": "verifie", "maps": "Topkapı Sarayı, Istanbul" },
     { "id": "sutluce", "nom": "Embarcadère Sütlüce", "type": "transport", "lat": 41.04667, "lon": 28.94069, "position": "verifie", "maps": "Sütlüce İskelesi, Istanbul" },
     { "id": "karakoy", "nom": "Embarcadère Karaköy", "type": "transport", "lat": 41.02143, "lon": 28.97673, "position": "verifie", "maps": "Karaköy İskelesi, Istanbul" },
@@ -565,6 +566,59 @@
       ]
     },
     {
+      "id": "galata-simit",
+      "a": "galata",
+      "b": "simit",
+      "nomA": "Galata",
+      "nomB": "Karaköy",
+      "categorie": "transport",
+      "modes": [
+        {
+          "id": "marche",
+          "nom": "À pied",
+          "segments": [
+            { "mode": "marche", "de": "galata", "vers": "simit", "duree": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simit-bazar",
+      "a": "simit",
+      "b": "bazar",
+      "nomA": "Karaköy",
+      "nomB": "Grand Bazar",
+      "categorie": "transport",
+      "modes": [
+        {
+          "id": "tram",
+          "nom": "Tram T1",
+          "segments": [
+            { "mode": "marche", "de": "simit", "vers": "a_karakoy", "duree": 6 },
+            { "mode": "tram", "ligne": "T1", "de": "a_karakoy", "vers": "a_beyazit", "attente": 5, "duree": 12, "tarif": "reseau" },
+            { "mode": "marche", "de": "a_beyazit", "vers": "bazar", "duree": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epices-eminonu",
+      "a": "epices",
+      "b": "eminonu",
+      "nomA": "Bazar aux épices",
+      "nomB": "Eminönü",
+      "categorie": "transport",
+      "modes": [
+        {
+          "id": "marche",
+          "nom": "À pied",
+          "segments": [
+            { "mode": "marche", "de": "epices", "vers": "eminonu", "duree": 5 }
+          ]
+        }
+      ]
+    },
+    {
       "id": "galata-hotel-nuit",
       "a": "galata",
       "b": "hotel",
@@ -644,23 +698,25 @@
       "couleur": { "clair": "#017272", "sombre": "#349090" },
       "etapes": [
         { "id": "d01-matin", "titre": "Réveil tardif et petit-déjeuner", "type": "repos", "heure": "10:00", "libelleHeure": "Matinée", "duree": 150, "lieu": "hotel", "note": "Jour férié : horaires du dimanche dans les transports." },
-        { "id": "d01-croisiere", "titre": "Croisière courte du Bosphore", "type": "visite", "heure": "14:40", "fixe": true, "duree": 120, "lieu": "eminonu", "prix": { "montant": 340, "devise": "TRY", "par": "personne", "statut": "a_verifier" }, "categorie": "entrees", "horaireStatut": "a_verifier", "ligne": { "id": "Croisière", "de": "eminonu" }, "note": "Bateau public Şehir Hatları, un seul départ par jour. Arriver vers 14h pour les billets. Votre programme prévoit 20 à 50 € : une croisière privée coûte plus cher.", "trajet": { "liaison": "hotel-eminonu", "depart": "13:25", "mode": "bus" } },
-        { "id": "d01-balade", "titre": "Promenade au bord de l'eau et boisson chaude", "type": "balade", "heure": "16:45", "duree": 50, "lieu": "eminonu" },
+        { "id": "d01-balade", "titre": "Promenade au bord de l'eau et boisson chaude", "type": "balade", "heure": "16:45", "duree": 50, "lieu": "eminonu", "trajet": { "liaison": "hotel-eminonu", "mode": "bus" } },
         { "id": "d01-spa", "titre": "Retour à l'hôtel, spa si accessible", "type": "repos", "heure": "18:25", "duree": 90, "lieu": "hotel", "prix": { "montant": null, "devise": "EUR", "par": "groupe", "statut": "a_verifier" }, "categorie": "autre", "note": "Accès compris ou payant : à demander à l'hôtel.", "trajet": { "liaison": "hotel-eminonu", "sens": "retour", "mode": "bus" } },
         { "id": "d01-diner", "titre": "Dîner tranquille", "type": "repas", "heure": "20:00", "duree": 90, "lieu": "hotel", "prix": { "montant": 45, "devise": "EUR", "par": "groupe", "statut": "estime" }, "categorie": "repas", "note": "35 à 55 € pour les repas du jour." }
       ]
     },
     {
       "date": "2027-01-02",
-      "titre": "Bazars, pont de Galata, dernier dîner",
+      "titre": "Tour de Galata, Grand Bazar, Bosphore",
       "couleur": { "clair": "#4a710a", "sombre": "#88c28a" },
       "etapes": [
-        { "id": "e02-bazar", "titre": "Grand Bazar", "type": "balade", "heure": "09:30", "duree": 150, "lieu": "bazar", "prix": { "montant": 0, "devise": "TRY", "par": "personne", "statut": "verifie" }, "categorie": "entrees", "note": "Ouvert du lundi au samedi, fermé le dimanche.", "trajet": { "liaison": "hotel-bazar", "mode": "bus" } },
-        { "id": "e02-dejeuner", "titre": "Déjeuner dans la vieille ville", "type": "repas", "heure": "12:00", "duree": 75, "lieu": "bazar", "note": "Compté avec le dernier dîner." },
-        { "id": "e02-epices", "titre": "Bazar aux épices", "type": "balade", "heure": "13:30", "duree": 50, "lieu": "epices", "trajet": { "liaison": "bazar-epices", "mode": "marche" } },
-        { "id": "e02-pont", "titre": "Pont de Galata à pied", "type": "balade", "heure": "14:30", "duree": 35, "lieu": "pont", "trajet": { "liaison": "epices-pont", "mode": "marche" } },
-        { "id": "e02-karakoy", "titre": "Karaköy, boutiques et café", "type": "balade", "heure": "15:15", "duree": 80, "lieu": "quartier_karakoy", "trajet": { "liaison": "pont-karakoy", "mode": "marche" } },
-        { "id": "e02-galata", "titre": "Galata, ruelles et photos", "type": "balade", "heure": "16:50", "duree": 85, "lieu": "galata", "trajet": { "liaison": "karakoy-galata", "mode": "funiculaire" } },
+        { "id": "e02-tour", "titre": "Monter à la tour de Galata", "type": "visite", "heure": "08:15", "duree": 75, "lieu": "galata", "prix": { "montant": 30, "devise": "EUR", "par": "personne", "statut": "estime" }, "categorie": "entrees", "note": "Ouvre à 8h30 : arriver avant pour éviter la file. S'il y a trop de monde, revenir après le dîner, dernière entrée à 22h.", "trajet": { "liaison": "hotel-galata", "mode": "bus" } },
+        { "id": "e02-simit", "titre": "Simit tout chaud", "type": "repas", "heure": "09:45", "duree": 20, "lieu": "simit", "categorie": "repas", "note": "Galata Simitçisi. Horaires à confirmer. Sinon, chariots rouges dans la rue.", "trajet": { "liaison": "galata-simit", "mode": "marche" } },
+        { "id": "e02-bazar", "titre": "Grand Bazar", "type": "balade", "heure": "10:35", "duree": 115, "lieu": "bazar", "prix": { "montant": 0, "devise": "TRY", "par": "personne", "statut": "verifie" }, "categorie": "entrees", "note": "Ouvert du lundi au samedi, fermé le dimanche.", "trajet": { "liaison": "simit-bazar", "mode": "tram" } },
+        { "id": "e02-dejeuner", "titre": "Déjeuner dans la vieille ville", "type": "repas", "heure": "12:30", "duree": 45, "lieu": "bazar", "note": "Compté avec le dernier dîner." },
+        { "id": "e02-epices", "titre": "Bazar aux épices", "type": "balade", "heure": "13:30", "duree": 25, "lieu": "epices", "trajet": { "liaison": "bazar-epices", "mode": "marche" } },
+        { "id": "d01-croisiere", "titre": "Croisière courte du Bosphore", "type": "visite", "heure": "14:40", "fixe": true, "duree": 120, "lieu": "eminonu", "prix": { "montant": 340, "devise": "TRY", "par": "personne", "statut": "a_verifier" }, "categorie": "entrees", "horaireStatut": "a_verifier", "ligne": { "id": "Croisière", "de": "eminonu" }, "note": "Bateau public Şehir Hatları, un seul départ par jour. Arriver vers 14h pour les billets. Votre programme prévoit 20 à 50 € : une croisière privée coûte plus cher.", "trajet": { "liaison": "epices-eminonu", "depart": "13:55", "mode": "marche" } },
+        { "id": "e02-pont", "titre": "Pont de Galata à pied", "type": "balade", "heure": "16:45", "duree": 20, "lieu": "pont" },
+        { "id": "e02-karakoy", "titre": "Karaköy, boutiques et café", "type": "balade", "heure": "17:15", "duree": 30, "lieu": "quartier_karakoy", "trajet": { "liaison": "pont-karakoy", "mode": "marche" } },
+        { "id": "e02-galata", "titre": "Galata, ruelles et photos", "type": "balade", "heure": "18:00", "duree": 30, "lieu": "galata", "trajet": { "liaison": "karakoy-galata", "mode": "funiculaire" } },
         { "id": "e02-diner", "titre": "Dernier dîner", "type": "repas", "heure": "18:30", "duree": 105, "lieu": "galata", "prix": { "montant": 45, "devise": "EUR", "par": "groupe", "statut": "estime" }, "categorie": "repas", "note": "35 à 55 € pour les repas du jour." },
         { "id": "e02-retour", "titre": "Retour à l'hôtel", "type": "repos", "heure": "20:55", "duree": null, "lieu": "hotel", "alerte": "Réveil avant 4h30 : confirmer le chauffeur avant de dormir.", "trajet": { "liaison": "hotel-galata", "sens": "retour", "mode": "bus" } }
       ]
@@ -679,14 +735,6 @@
     { "id": "carte", "nom": "Istanbulkart (une carte pour deux)", "categorie": "transport", "tarif": "istanbulkart" }
   ],
   "options": [
-    {
-      "id": "tour-galata",
-      "nom": "Montée à la tour de Galata",
-      "categorie": "entrees",
-      "jour": "2027-01-02",
-      "prix": { "montant": 60, "devise": "EUR", "par": "groupe", "statut": "estime" },
-      "note": "Environ 30 € par personne."
-    },
     {
       "id": "topkapi",
       "nom": "Palais de Topkapı et harem",
@@ -769,7 +817,7 @@
       { "id": "r2-reveillon", "texte": "Dîner du réveillon, 31/12", "quand": "Dès que possible" },
       { "id": "r2-transfert-aller", "texte": "Chauffeur privé, de l'aéroport à l'hôtel, 29/12 à 17h15", "quand": "Avant le départ" },
       { "id": "r2-transfert-retour", "texte": "Chauffeur privé, de l'hôtel à l'aéroport, 03/01 à 04h45", "quand": "Avant le samedi 02/01" },
-      { "id": "r2-tour", "texte": "Tour de Galata", "quand": "Avant le samedi 02/01", "option": "tour-galata" }
+      { "id": "r2-tour", "texte": "Tour de Galata", "quand": "Avant le samedi 02/01" }
     ]
   }
 }
