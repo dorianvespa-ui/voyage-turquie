@@ -598,6 +598,13 @@
             { "mode": "tram", "ligne": "T1", "de": "a_karakoy", "vers": "a_beyazit", "attente": 5, "duree": 12, "tarif": "reseau" },
             { "mode": "marche", "de": "a_beyazit", "vers": "bazar", "duree": 3 }
           ]
+        },
+        {
+          "id": "taxi",
+          "nom": "Taxi ou Uber",
+          "segments": [
+            { "mode": "taxi", "de": "simit", "vers": "bazar", "duree": 15, "km": 3 }
+          ]
         }
       ]
     },
